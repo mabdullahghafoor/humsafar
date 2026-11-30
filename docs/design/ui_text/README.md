@@ -31,6 +31,6 @@ The main pattern: the app uses English words in Urdu letters (گارڈین، ڈ�
 
 **Decisions (9 Nov 2026, review list v0.3).** Three words for the whole app: **Guardian = سرپرست**, **Dependent = زیرِ نگہداشت فرد**, **Emergency = ایمرجنسی** (everyday word, not ہنگامی); plus **Panic = مدد** and **Wellness check = خیریت کی جانچ**. All 32 safety lines are decided (tab 1, Decision / Final Urdu). **For Talha:** tab **0 For Talha (v0.8)** lists the final Urdu for all 80 differing `app_ur.arb` keys; apply the three words everywhere in `app_ur.arb`, not only in those rows.
 
-## Privacy Policy and Terms (23 Nov 2026)
+## Privacy Policy and Terms (23 Nov 2026, v0.3 on 30 Nov)
 
-`Humsafar_Privacy_and_Terms_v0.2.pdf` (draft, English and Urdu): the line under the Create account button, "By creating an account you agree to the Privacy Policy and Terms.", with two links, plus the text of the two pages they open (designs 03, 03b, 03c in `../1.12_identity_access/`). v0.2 changes "registering" to "creating an account" to match the button. Not legal advice; supervisor read needed. Open: photo deletion wording (Abdullah) and the contact email.
+`Humsafar_Privacy_and_Terms_v0.3.pdf` (draft, English and Urdu): the line under the Create account button, "By creating an account you agree to the Privacy Policy and Terms.", with two links, plus the text of the two pages they open (designs 03, 03b, 03c in `../1.12_identity_access/`). v0.2 changed "registering" to "creating an account" to match the button. v0.3 (30 Nov) fills in the contact email (the project address) and the photo wording (Abdullah, 25 Nov), both now the same as in the app. Not legal advice; supervisor read needed. No open items in the text.
