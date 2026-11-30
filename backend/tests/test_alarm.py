@@ -186,3 +186,20 @@ def test_stopping_needs_the_right_person(client):
 def test_stop_with_nothing_sounding(client):
     t = team(client)
     assert_error(client.post(url(t, "/stop"), headers=auth(t["pt"])), 409, "NO_ACTIVE_ALARM")
+
+
+def test_dependent_stopping_tells_the_primary_guardian(client, db, push):  # N-18
+    t = team(client)
+    assert start(client, t).status_code == 201
+    r = client.post(url(t, "/stop"), headers=auth(t["dt"]))
+    assert r.status_code == 200, r.text
+    got = [n for n in inbox(client, t["pt"])["items"] if n["type"] == "remote_alarm_ended"]
+    assert len(got) == 1 and got[0]["priority"] == "standard"
+
+
+def test_guardian_stopping_sends_no_notice_to_himself(client, db, push):  # N-18
+    t = team(client)
+    assert start(client, t).status_code == 201
+    r = client.post(url(t, "/stop"), headers=auth(t["pt"]))
+    assert r.status_code == 200, r.text
+    assert [n for n in inbox(client, t["pt"])["items"] if n["type"] == "remote_alarm_ended"] == []
