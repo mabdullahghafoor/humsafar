@@ -15,6 +15,8 @@ from app.core.config import get_settings
 
 log = logging.getLogger("humsafar.push")
 
+DATA_ONLY_TYPES = {"remote_alarm", "remote_alarm_stop", "incoming_call"}  # the app draws these itself (full-screen alarm, ringing call), so no notification block
+
 
 @dataclass(frozen=True)
 class PushMessage:
@@ -72,16 +74,24 @@ class FcmPushProvider:
         channel = s.FCM_CRITICAL_CHANNEL_ID if critical else s.FCM_STANDARD_CHANNEL_ID
         data = {str(k): str(v) for k, v in message.data.items()}
         data["priority"] = message.priority
+        data_only = data.get("type") in DATA_ONLY_TYPES
+        if data_only:
+            data["title"], data["body"] = message.title, message.body
+            notification = None
+            android = messaging.AndroidConfig(priority="high")  # always high, so it wakes the phone even in Doze
+        else:
+            notification = messaging.Notification(title=message.title, body=message.body)
+            android = messaging.AndroidConfig(
+                priority="high" if critical else "normal",
+                notification=messaging.AndroidNotification(channel_id=channel),
+            )
         for i in range(0, len(message.tokens), 500):  # FCM allows 500 tokens per call
             batch = message.tokens[i:i + 500]
             multicast = messaging.MulticastMessage(
                 tokens=batch,
-                notification=messaging.Notification(title=message.title, body=message.body),
+                notification=notification,
                 data=data,
-                android=messaging.AndroidConfig(
-                    priority="high" if critical else "normal",
-                    notification=messaging.AndroidNotification(channel_id=channel),
-                ),
+                android=android,
             )
             result = messaging.send_each_for_multicast(multicast, app=self._app)
             log.info("FCM [%s] %s -> %d ok, %d failed", message.priority, message.title, result.success_count, result.failure_count)
