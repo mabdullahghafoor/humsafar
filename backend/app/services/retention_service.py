@@ -56,6 +56,7 @@ HANDLED = {
     "call_logs": "Dependent's call history deleted; a closed Guardian's stay with the caller anonymized",
     "notifications": "the closed person's own, and every one that is about the Dependent, deleted",
     "push_tokens": "deleted",
+    "stored_files": "file copies: deleted together with their file (storage delete removes both)",
     "report_schedules": "dependent data: deleted (a closed Guardian's too)",
     "summary_reports": "dependent data: deleted with its file (a closed Guardian's too)",
     # the identity rows are anonymized, not deleted
