@@ -81,3 +81,20 @@ def test_gone_for_good_tokens_are_handed_to_cleanup(provider, monkeypatch):
     with patch("firebase_admin.messaging.send_each_for_multicast", return_value=result):
         provider.send(PushMessage(tokens=["a", "b", "c"], title="a", body="b", priority="standard"))
     assert gone == ["a"]  # only the token that is gone for good; a temporary error keeps its token
+
+
+def test_alarm_and_call_pushes_are_data_only(provider):
+    for kind in ("remote_alarm", "remote_alarm_stop", "incoming_call"):
+        with patch("firebase_admin.messaging.send_each_for_multicast", return_value=_result(1, 0)) as send:
+            provider.send(PushMessage(tokens=["t1"], title="Alarm", body="wake up", priority="critical", data={"type": kind}))
+        m = send.call_args.args[0]
+        assert m.notification is None  # no notification block: the app draws its own screen
+        assert m.android.priority == "high"
+        assert m.data["title"] == "Alarm" and m.data["body"] == "wake up" and m.data["type"] == kind
+
+
+def test_other_pushes_keep_their_notification_block(provider):
+    with patch("firebase_admin.messaging.send_each_for_multicast", return_value=_result(1, 0)) as send:
+        provider.send(PushMessage(tokens=["t1"], title="Panic", body="help", priority="critical", data={"type": "panic_alert"}))
+    m = send.call_args.args[0]
+    assert m.notification.title == "Panic" and "title" not in m.data
