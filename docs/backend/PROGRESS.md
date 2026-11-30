@@ -1,6 +1,6 @@
 # Humsafar Progress Tracker
 
-Maintained by Abdullah; updated at the end of every backend task. Last updated: 2026-11-27 (statuses brought up to date by Sarim from the team tracker; Abdullah to confirm).
+Maintained by Abdullah; updated at the end of every backend task. Last updated: 2026-12-01 (statuses confirmed by Abdullah; rows 5.5 and 2.4 corrected).
 Statuses: Done = merged into `dev`.
 
 ## Backend (Abdullah)
@@ -37,7 +37,7 @@ Statuses: Done = merged into `dev`.
 | 5.2 | Field-level access on records: the Primary hides single record categories from a Secondary, per Dependent (migration 0013; section in `records_contract.md`) | Done (PR #51) |
 | 5.3 | Manual vitals (blood pressure, sugar, SpO2, temperature): save, list, latest, delete, unit conversion, separate or combined PDF, doctor link can include vitals (migration 0014; contract `vitals_contract.md`) | Done (PR #58) |
 | 5.4 | Wearable band with mock data: pair / unpair, sync of heart rate (+ SpO2, temperature), status, "no data" detection with a standard notification, demo-data endpoint, daily band summary in the PDFs (migration 0015; contract `wearable_contract.md`) | Done (PR #59) |
-| 5.5 | Real wearable band integration | **In progress**: the band is ready and with Abdullah; the app side (Bluetooth scan, live readings, sync) was built by Talha on 26 Nov against the 9-byte packet spec and is not yet tested on the real band |
+| 5.5 | Real wearable band integration | **In progress**: the app side (Bluetooth scan, live readings, sync) was built by Talha on 26 Nov against the 9-byte packet spec. The band itself has only been tested over the USB cable with the Arduino, never over Bluetooth, and is now with Talha. First step: an nRF Connect check of what the band advertises (due 1 Dec). Not yet tested on the real band |
 | 6.1 | Healthcare directory (hospitals, ambulances, pharmacies...) and home-care provider directory: list, search, filters, "nearby", details, starting content (migration 0016; contract `directory_contract.md`) | Done (PR #60) |
 | 6.2 | Home-care booking requests (pending, confirmed, completed, cancelled) and the shared Activity Timeline for organization contacts and bookings (migration 0017; contract `booking_contract.md`) | Done (PR #67) |
 | 6.3 | Camera pairing and live viewing: spare phone in camera mode publishes into a private video room only while a Guardian watches; Primary always, Secondary needs `camera_viewing`; viewing sessions with renewal, viewer limit, "being viewed" indicator and notices (migration 0018; contract `camera_contract.md`) | Done (PR #70) |
@@ -47,7 +47,7 @@ Statuses: Done = merged into `dev`.
 | 6.7 | Data retention job (FR-O1): a Guardian closes their account, the Primary closes a Dependent's; closed accounts stop working at once and the background job deletes / anonymizes the data after 60 days (audit trail kept 365 days longer, hold flag for disputes), reopen within the period (migration 0021; contract `account_contract.md`, guide `data_retention.md`) | Done (PR #75) |
 | 7.1 | Analytics aggregation (FR-Q1): adherence rate, per-day and per-medicine, change against the previous period, streak; vitals min / max / average / latest / daily / trend for blood pressure, sugar, SpO2, temperature, heart rate (manual and band together); Guardians only, by permission; one combined call for the dashboard (no migration; contract `analytics_contract.md`) | Done (PR #76) |
 | 7.2 | Summary reports (FR-Q2): a Guardian switches a weekly or monthly report on per Dependent; the background job makes the PDF of the last finished week / month (adherence + vitals trends from 7.1, only the parts the Guardian may see), stores it encrypted and sends a notification; make-one-now, list, download, delete; reports are deleted with the account (migration 0022; contract `reports_contract.md`) | Done (PR #77) |
-| 2.4 | BLE integration spike | **Open, parked**: needs a real Android phone (planned at a teammate's home with the camera-phone setup, 6.10) |
+| 2.4 | BLE integration spike | **Open**: starts with the first Bluetooth check of the real band (nRF Connect, by Talha, due 1 Dec); a real Android phone is needed for the rest |
 
 ## Frontend (Talha) — kept in his own repo `humsafar-talha-frontend`
 The Flutter app is built in Talha's repo and handed out as debug APKs (latest tested: `debug-apk-1.9.5`, 26 Nov). All screens up to Phase 7 are built; open app findings (incoming calls, alarm on a locked phone, duplicate notices, signed release build) are in `docs/qa/results/debug-apk-1.9.5/`. Talha's own tracker is the source for task status. The frontend folder is folded into `frontend/` here at each Integration Checkpoint.
