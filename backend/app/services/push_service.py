@@ -94,7 +94,7 @@ class FcmPushProvider:
                 android=android,
             )
             result = messaging.send_each_for_multicast(multicast, app=self._app)
-            log.info("FCM [%s] %s -> %d ok, %d failed", message.priority, message.title, result.success_count, result.failure_count)
+            log.info("FCM [%s] %s -> %d ok, %d failed, type=%s, data_only=%s", message.priority, message.title, result.success_count, result.failure_count, data.get("type"), data_only)
             dead = []
             for tok, resp in zip(batch, result.responses):
                 if not resp.success:
