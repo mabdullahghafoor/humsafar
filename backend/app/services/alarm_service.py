@@ -26,7 +26,7 @@ from app.core.errors import AppError
 from app.models import AuditLog, Notification, User
 from app.schemas.alarm import AlarmOut, AlarmStatusOut
 from app.services import camera_clip_service, linkage_service, notification_service, permission_service
-from app.services.notification_service import CRITICAL
+from app.services.notification_service import CRITICAL, STANDARD
 
 START, STOP = "remote_alarm", "remote_alarm_stop"
 
@@ -136,5 +136,11 @@ def stop(db: Session, user: User, dependent_id: uuid.UUID) -> AlarmOut:
         db, dependent_id, STOP, CRITICAL, "Alarm stopped", "The alarm has been stopped.", dependent_id=dependent_id,
         dedupe_key=f"{p['alarm_id']}:stop", extra={"alarm_id": p["alarm_id"]},
     )
+    if user.role == "dependent":  # N-18: Ammi stopped it, so tell the Guardian who started it
+        name = notification_service._display_name(db, dependent_id)
+        notification_service.notify(
+            db, uuid.UUID(p["triggered_by"]), "remote_alarm_ended", STANDARD, "Alarm stopped", f"{name} stopped the alarm.",
+            dependent_id=dependent_id, dedupe_key=p["alarm_id"] + ":ended",
+        )
     db.expire_all()
     return _out(db, _start_row(db, dependent_id, p["alarm_id"]), now)
