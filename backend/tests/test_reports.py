@@ -14,6 +14,7 @@ from app.core.config import get_settings
 from app.core.scheduler import JOBS
 from app.models import AuditLog, ReportSchedule, SummaryReport
 from app.services import analytics_service, medication_service as ms, report_service, retention_service
+from tests.conftest import forget_stored_copies
 from tests.test_analytics import dose, local_today, reading, sched
 from tests.test_linkage import assert_error, auth, make_dependent
 from tests.test_location import team
@@ -228,6 +229,7 @@ def test_a_lost_file_and_a_damaged_file_are_reported_honestly(client, db, report
     f.write_bytes(b"garbage")
     assert_error(download(client, t["pt"], t["dep"], rep["report_id"]), 500, "FILE_UNREADABLE")
     f.unlink()
+    forget_stored_copies()
     assert_error(download(client, t["pt"], t["dep"], rep["report_id"]), 404, "FILE_NOT_FOUND")
 
 

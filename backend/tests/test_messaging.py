@@ -11,6 +11,7 @@ from sqlalchemy import func, select
 
 from app.models import Message, Notification
 from app.services import push_service
+from tests.conftest import forget_stored_copies
 from tests.test_linkage import assert_error, auth
 from tests.test_location import team
 from tests.test_notifications import inbox
@@ -441,6 +442,7 @@ def test_missing_file_on_disk_is_a_clean_404(client, voice_dir):
     m = voice(client, t["pt"], t["dep"]).json()
     for f in voice_dir.iterdir():
         f.unlink()
+    forget_stored_copies()
     assert_error(client.get(m["content_url"], headers=auth(t["dt"])), 404, "AUDIO_NOT_FOUND")
 
 

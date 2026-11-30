@@ -26,8 +26,23 @@ from sqlalchemy.orm import sessionmaker
 from app.core.config import get_settings
 from app.core.database import Base, get_db
 from app.main import app
+from app.services import storage_service
 
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
+
+
+def _no_db_session():
+    raise RuntimeError("no test database in this test: the storage copy must never reach the real database")
+
+
+storage_service.SESSION_FACTORY = _no_db_session
+
+
+def forget_stored_copies():
+    """Test helper: also lose the database copies, so a file is really gone (disk and database)."""
+    with storage_service._session() as s:
+        s.execute(text("DELETE FROM stored_files"))
+        s.commit()
 
 
 @pytest.fixture(scope="session")
@@ -44,7 +59,9 @@ def engine():
 
     Base.metadata.drop_all(eng)
     Base.metadata.create_all(eng)
+    storage_service.SESSION_FACTORY = sessionmaker(bind=eng, autoflush=False, autocommit=False)
     yield eng
+    storage_service.SESSION_FACTORY = _no_db_session
     Base.metadata.drop_all(eng)
     eng.dispose()
 
