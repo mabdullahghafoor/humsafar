@@ -65,3 +65,19 @@ def test_fcm_without_credentials_is_refused(monkeypatch):
     with pytest.raises(RuntimeError):
         push_service.get_provider()
     monkeypatch.setattr(push_service, "_provider", None)
+
+
+def test_gone_for_good_tokens_are_handed_to_cleanup(provider, monkeypatch):
+    from firebase_admin import messaging
+
+    gone = []
+    monkeypatch.setattr(push_service, "_forget_dead_tokens", lambda t: gone.extend(t))
+    responses = [
+        SimpleNamespace(success=False, exception=messaging.UnregisteredError("gone")),
+        SimpleNamespace(success=True, exception=None),
+        SimpleNamespace(success=False, exception=RuntimeError("busy")),
+    ]
+    result = SimpleNamespace(success_count=1, failure_count=2, responses=responses)
+    with patch("firebase_admin.messaging.send_each_for_multicast", return_value=result):
+        provider.send(PushMessage(tokens=["a", "b", "c"], title="a", body="b", priority="standard"))
+    assert gone == ["a"]  # only the token that is gone for good; a temporary error keeps its token

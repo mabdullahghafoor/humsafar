@@ -47,7 +47,7 @@ class FcmPushProvider:
     """Real Firebase Cloud Messaging sender. Needs PUSH_PROVIDER=fcm and FIREBASE_CREDENTIALS_JSON.
 
     'critical' messages use the high-priority Android channel (rings through quiet mode on the phone);
-    'standard' ones use the normal channel. Dead tokens are only logged here; the row is already in the inbox.
+    'standard' ones use the normal channel. Tokens that Firebase reports as gone for good are deleted; the row is already in the inbox.
     """
 
     def __init__(self) -> None:
@@ -85,11 +85,33 @@ class FcmPushProvider:
             )
             result = messaging.send_each_for_multicast(multicast, app=self._app)
             log.info("FCM [%s] %s -> %d ok, %d failed", message.priority, message.title, result.success_count, result.failure_count)
+            dead = []
             for tok, resp in zip(batch, result.responses):
                 if not resp.success:
                     log.warning("FCM token ...%s failed: %s", tok[-6:], resp.exception)
+                    if isinstance(resp.exception, (messaging.UnregisteredError, messaging.SenderIdMismatchError)):
+                        dead.append(tok)
+            _forget_dead_tokens(dead)
             if result.success_count == 0:
                 raise RuntimeError("FCM accepted none of the tokens")
+
+
+def _forget_dead_tokens(tokens: list[str]) -> None:
+    """Firebase says these tokens are gone for good (app removed or reinstalled): delete them so they are not tried again. Never raises."""
+    if not tokens:
+        return
+    try:
+        from sqlalchemy import delete
+
+        from app.models import PushToken
+        from app.services.storage_service import _session  # same rule as the file copies: tests use the test database, or nothing
+
+        with _session() as s:
+            s.execute(delete(PushToken).where(PushToken.token.in_(tokens)))
+            s.commit()
+        log.info("removed %d dead push token(s)", len(tokens))
+    except Exception:  # noqa: BLE001  (never fail a push because of cleanup)
+        log.warning("could not remove dead push tokens", exc_info=True)
 
 
 _provider: PushProvider | None = None
