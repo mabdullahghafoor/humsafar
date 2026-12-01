@@ -32,7 +32,7 @@ def test_the_new_password_works_and_the_old_one_does_not(client, db):
     headers = _signed_in(client)
     r = _change(client, headers, OLD, NEW)
     assert r.status_code == 200, r.text
-    assert r.json() == {"changed": True}
+    assert r.json()["changed"] is True
     assert _login(client, OLD).status_code == 401
     assert _login(client, NEW).status_code == 200
 
@@ -64,10 +64,13 @@ def test_signing_in_is_required(client, db):
     assert r.status_code in (401, 403)
 
 
-def test_the_same_session_keeps_working_after_the_change(client, db):
+def test_the_answer_carries_new_tokens_and_the_old_token_stops(client, db):
     headers = _signed_in(client)
-    assert _change(client, headers, OLD, NEW).status_code == 200
-    assert client.get("/auth/me", headers=headers).status_code == 200  # tokens are not rotated (see the contract)
+    r = _change(client, headers, OLD, NEW)
+    assert r.status_code == 200
+    fresh = {"Authorization": f"Bearer {r.json()['access_token']}"}
+    assert client.get("/auth/me", headers=headers).status_code == 401  # SEC-06: the old token is revoked
+    assert client.get("/auth/me", headers=fresh).status_code == 200
 
 
 def test_wrong_tries_lock_even_the_right_password(client, db, monkeypatch):

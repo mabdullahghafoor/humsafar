@@ -145,8 +145,8 @@ def authenticate(db: Session, email: str, password: str) -> User:
 
 def issue_token_pair(db: Session, user: User) -> dict:
     return {
-        "access_token": security.create_access_token(user.user_id, user.role),
-        "refresh_token": security.create_refresh_token(user.user_id, user.role),
+        "access_token": security.create_access_token(user.user_id, user.role, user.token_version or 0),
+        "refresh_token": security.create_refresh_token(user.user_id, user.role, user.token_version or 0),
         "token_type": "bearer",
         "expires_in": get_settings().JWT_ACCESS_TOKEN_EXPIRE_MINUTES * 60,
         "user": user_to_out(db, user),
@@ -163,15 +163,16 @@ def refresh_tokens(db: Session, refresh_token: str) -> dict:
         raise AppError(401, "TOKEN_INVALID", "Invalid authentication token.", headers={"WWW-Authenticate": "Bearer"})
     _require_open(user)
     _require_active(db, user)
+    security.require_current_version(payload, user)  # SEC-06: a refresh token from before a logout is refused
     return issue_token_pair(db, user)  # rotation: a fresh pair every refresh
 
 
-def change_password(db: Session, user: User, current_password: str, new_password: str) -> None:
+def change_password(db: Session, user: User, current_password: str, new_password: str) -> dict:
     """SEC-07: a signed-in person sets a new password.
 
     A wrong current password is 403 WRONG_PASSWORD (not 401: the app must not read it as "the session ended").
-    Wrong tries share a lock like login (LOGIN_FAIL_LIMIT in LOGIN_FAIL_WINDOW_S). Tokens are stateless, so other
-    phones stay signed in until their tokens expire (known limitation, see docs/api/change_password_contract.md).
+    Wrong tries share a lock like login (LOGIN_FAIL_LIMIT in LOGIN_FAIL_WINDOW_S).
+    SEC-06: the change raises token_version, so every other phone is signed out; the caller gets a fresh token pair.
     """
     s = get_settings()
     key = str(user.user_id)
@@ -184,4 +185,15 @@ def change_password(db: Session, user: User, current_password: str, new_password
     if security.verify_password(new_password, row.password_hash):
         raise AppError(422, "PASSWORD_UNCHANGED", "The new password must be different from the current one.")
     row.password_hash = security.hash_password(new_password)
+    row.token_version = (row.token_version or 0) + 1
     db.commit()
+    db.refresh(row)
+    return issue_token_pair(db, row)
+
+
+def logout(db: Session, user: User) -> None:
+    """SEC-06: sign the person out on every phone. Raises token_version, so all older tokens stop working."""
+    row = db.scalar(select(User).where(User.user_id == user.user_id).with_for_update())
+    if row is not None:
+        row.token_version = (row.token_version or 0) + 1
+        db.commit()

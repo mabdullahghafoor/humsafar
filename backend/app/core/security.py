@@ -60,13 +60,14 @@ def burn_password_check(plain: str) -> None:
 # ----------------------------------------------------------------------------
 
 
-def _create_token(user_id: uuid.UUID, role: str, token_type: str, lifetime: timedelta) -> str:
+def _create_token(user_id: uuid.UUID, role: str, token_type: str, lifetime: timedelta, token_version: int = 0) -> str:
     settings = get_settings()
     now = datetime.now(timezone.utc)
     payload: dict[str, Any] = {
         "sub": str(user_id),
         "role": role,
         "type": token_type,
+        "tv": token_version,  # SEC-06
         "iat": now,
         "exp": now + lifetime,
         "jti": uuid.uuid4().hex,
@@ -74,14 +75,14 @@ def _create_token(user_id: uuid.UUID, role: str, token_type: str, lifetime: time
     return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
 
 
-def create_access_token(user_id: uuid.UUID, role: str) -> str:
+def create_access_token(user_id: uuid.UUID, role: str, token_version: int = 0) -> str:
     minutes = get_settings().JWT_ACCESS_TOKEN_EXPIRE_MINUTES
-    return _create_token(user_id, role, ACCESS, timedelta(minutes=minutes))
+    return _create_token(user_id, role, ACCESS, timedelta(minutes=minutes), token_version)
 
 
-def create_refresh_token(user_id: uuid.UUID, role: str) -> str:
+def create_refresh_token(user_id: uuid.UUID, role: str, token_version: int = 0) -> str:
     days = get_settings().JWT_REFRESH_TOKEN_EXPIRE_DAYS
-    return _create_token(user_id, role, REFRESH, timedelta(days=days))
+    return _create_token(user_id, role, REFRESH, timedelta(days=days), token_version)
 
 
 def create_invite_token(dependent_id: uuid.UUID, inviter_id: uuid.UUID, invitee_phone: str) -> tuple[str, datetime]:
@@ -146,3 +147,13 @@ def decode_token(token: str, expected_type: str) -> dict[str, Any]:
             headers={"WWW-Authenticate": "Bearer"},
         )
     return payload
+
+
+def require_current_version(payload: dict[str, Any], user: Any) -> None:
+    """SEC-06: a token is valid only while its `tv` number equals the user's token_version.
+
+    Logout and change-password raise the user's number, so every older token stops working at once.
+    Tokens made before this feature have no `tv` and count as 0, which is every user's starting number.
+    """
+    if int(payload.get("tv", 0)) != int(getattr(user, "token_version", 0) or 0):
+        raise AppError(401, "TOKEN_REVOKED", "You were signed out. Please sign in again.", headers={"WWW-Authenticate": "Bearer"})
