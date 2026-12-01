@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.deps import get_current_user
 from app.models import User
-from app.schemas.auth import LoginRequest, RefreshRequest, RegisterRequest, TokenResponse, UserOut
+from app.schemas.auth import ChangePasswordOut, ChangePasswordRequest, LoginRequest, RefreshRequest, RegisterRequest, TokenResponse, UserOut
 from app.services import auth_service
 
 from app.core.ratelimit import per_ip
@@ -42,3 +42,10 @@ def refresh(body: RefreshRequest, db: Session = Depends(get_db)):
 def me(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     """Return the account the supplied access token belongs to."""
     return auth_service.user_to_out(db, user)
+
+
+@router.post("/change-password", response_model=ChangePasswordOut)
+def change_password(body: ChangePasswordRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """SEC-07: set a new password (current password required). The session stays signed in."""
+    auth_service.change_password(db, user, body.current_password, body.new_password)
+    return ChangePasswordOut()

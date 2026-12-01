@@ -51,6 +51,17 @@ def normalize_phone(raw: str) -> str:
     raise ValueError("Enter a valid phone number, e.g. 03001234567 or +923001234567.")
 
 
+def check_password_rules(v: str) -> str:
+    """The password rule, in ONE place: used by registration and by change-password, so they can never differ."""
+    if len(v) < PASSWORD_MIN_LENGTH:
+        raise ValueError(f"Password must be at least {PASSWORD_MIN_LENGTH} characters.")
+    if len(v.encode("utf-8")) > PASSWORD_MAX_BYTES:
+        raise ValueError("Password is too long (maximum 72 bytes).")
+    if v.lower() in COMMON_PASSWORDS:
+        raise ValueError("This password is too common. Choose a different one.")
+    return v
+
+
 class RegisterRequest(BaseModel):
     email: EmailStr
     phone: str
@@ -87,13 +98,7 @@ class RegisterRequest(BaseModel):
     @field_validator("password")
     @classmethod
     def _valid_password(cls, v: str) -> str:
-        if len(v) < PASSWORD_MIN_LENGTH:
-            raise ValueError(f"Password must be at least {PASSWORD_MIN_LENGTH} characters.")
-        if len(v.encode("utf-8")) > PASSWORD_MAX_BYTES:
-            raise ValueError("Password is too long (maximum 72 bytes).")
-        if v.lower() in COMMON_PASSWORDS:
-            raise ValueError("This password is too common. Choose a different one.")
-        return v
+        return check_password_rules(v)
 
 
 class LoginRequest(BaseModel):
@@ -127,3 +132,18 @@ class TokenResponse(BaseModel):
     token_type: Literal["bearer"] = "bearer"
     expires_in: int = Field(description="Access-token lifetime in seconds.")
     user: UserOut
+
+
+class ChangePasswordRequest(BaseModel):
+    """SEC-07: a signed-in person sets a new password."""
+    current_password: str = Field(min_length=1, max_length=200)
+    new_password: str
+
+    @field_validator("new_password")
+    @classmethod
+    def _valid_new_password(cls, v: str) -> str:
+        return check_password_rules(v)
+
+
+class ChangePasswordOut(BaseModel):
+    changed: bool = True
