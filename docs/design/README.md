@@ -16,8 +16,8 @@ The working design lives in Figma (file: *Humsafar – App Design*). This folder
 | `4.9_communication/` | 4.9 | Messages, chat, urgent voice, calls (Guardian and Dependent) (v0.2) | 4.6–4.8 |
 | `5.9_records_vitals_band/` | 5.9 | Medical vault, add record, export, appointments, record access, doctor links, vitals, band not sending, my health, band (v0.3, matched to `records_contract.md`, `appointment_contract.md`, `vitals_contract.md` and `wearable_contract.md`) | 5.6–5.8 |
 | `6.11_directory_camera/` | 6.11 | Directory, home care, request a visit, activity log, camera screens (v0.2: 18–18e and 19–19d, 29, 29b, matched to `directory_contract.md`, `booking_contract.md` and `camera_contract.md`) | 6.8–6.10 |
-| `coverage/` | — | Design coverage check (every SRS requirement → screen) + screens that were missing: 07b Switch Dependent, 16 Analytics (v0.3), 16b Summary reports, 30 Settings, 30b Close my account, 30c Close Dependent, 31 Audit log (v0.2), 32 My settings | 7.3 and later |
-| `ui_text/` | — | All fixed screen text in English and Urdu with suggested localisation keys (v0.6, 626 lines) | 7.4 |
+| `coverage/` | — | Design coverage check (every SRS requirement → screen) + screens that were missing: 07b Switch Dependent, 16 Analytics (v0.3), 16b Summary reports, 30 Settings, 30b Close my account, 30c Close Dependent, 31 Audit log (v0.2), 32 My settings; **2 Dec:** 30 Settings v0.3, new 30d Change password, 30e states, 30f and 32b Log out confirmations (SEC-07, SEC-06), and 02b in `1.12_identity_access/` | 7.3 and later, change password and log out |
+| `ui_text/` | — | All fixed screen text in English and Urdu with suggested localisation keys (v0.9, 659 lines) | 7.4 |
 
 **Colours:** the style guide v0.2 tokens are the reference. **Since 30 Oct 2026 all hi-fi screens use them**: the 47 screens that still showed the old red `#DC2626` and grey `#64748B` were updated to `#B91C1C` and `#475569` (NFR-08 contrast fix) as a new version, colours only, layouts unchanged (see "Colour update" in each folder README). The design handoff v1.0 note about 47 old-colour PNGs is now resolved.
 
