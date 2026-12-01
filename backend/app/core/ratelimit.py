@@ -76,6 +76,11 @@ def clear(scope: str, key: str) -> None:
 def client_ip(request: Request) -> str:
     """The caller's address. X-Forwarded-For is read only when TRUST_PROXY_HEADERS is on (behind our own proxy), else it could be faked."""
     if get_settings().TRUST_PROXY_HEADERS:
+        header = (get_settings().CLIENT_IP_HEADER or "").strip().lower()
+        if header:  # SEC-16: the header Render's edge sets itself; the caller cannot fake it
+            value = request.headers.get(header, "").strip()
+            if value:
+                return value
         xff = request.headers.get("x-forwarded-for")
         if xff:
             parts = [x.strip() for x in xff.split(",") if x.strip()]

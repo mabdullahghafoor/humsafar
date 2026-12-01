@@ -36,8 +36,8 @@ def _request(xff, client="10.0.0.1"):
     return Request({"type": "http", "headers": headers, "client": (client, 1234)})
 
 
-def _settings(monkeypatch, trust=True, hops=1):
-    monkeypatch.setattr(ratelimit, "get_settings", lambda: SimpleNamespace(TRUST_PROXY_HEADERS=trust, TRUSTED_PROXY_HOPS=hops, RATE_LIMIT_ENABLED=True))
+def _settings(monkeypatch, trust=True, hops=1, header=""):
+    monkeypatch.setattr(ratelimit, "get_settings", lambda: SimpleNamespace(TRUST_PROXY_HEADERS=trust, TRUSTED_PROXY_HOPS=hops, CLIENT_IP_HEADER=header, RATE_LIMIT_ENABLED=True))
 
 
 def test_the_address_is_read_from_the_end_not_the_start(monkeypatch):
@@ -113,3 +113,23 @@ def test_a_big_body_sent_in_pieces_is_refused_with_413():
 def test_a_body_exactly_at_the_limit_is_allowed():
     status, _ = _run(100, [(b"content-length", b"100")], [b"x" * 100])
     assert status == 200
+
+
+def _request_with(headers, client="10.0.0.1"):
+    return Request({"type": "http", "headers": [(k.encode(), v.encode()) for k, v in headers.items()], "client": (client, 1234)})
+
+
+def test_the_edge_header_wins_over_a_faked_forwarded_list(monkeypatch):
+    _settings(monkeypatch, header="true-client-ip")
+    r = _request_with({"true-client-ip": "203.0.113.5", "x-forwarded-for": "6.6.6.6, 203.0.113.5, 172.71.0.1, 10.1.2.3"})
+    assert ratelimit.client_ip(r) == "203.0.113.5"  # Render's real list has 4 values; the last one is an internal address that changes
+
+
+def test_without_the_edge_header_the_forwarded_list_is_the_fallback(monkeypatch):
+    _settings(monkeypatch, header="true-client-ip", hops=1)
+    assert ratelimit.client_ip(_request("6.6.6.6, 203.0.113.5")) == "203.0.113.5"
+
+
+def test_the_edge_header_is_ignored_when_the_proxy_is_not_trusted(monkeypatch):
+    _settings(monkeypatch, trust=False, header="true-client-ip")
+    assert ratelimit.client_ip(_request_with({"true-client-ip": "6.6.6.6"})) == "10.0.0.1"
