@@ -132,10 +132,15 @@ class Settings(BaseSettings):
     ENFORCE_HTTPS: bool = False  # true in production: plain http requests are refused (400 HTTPS_REQUIRED), HSTS is sent
     DOCS_ENABLED: bool = True  # false hides /docs, /redoc and /openapi.json (SEC-10); they are also always hidden when ENVIRONMENT=production
     TRUST_PROXY_HEADERS: bool = False  # true only behind a trusted proxy (Render, nginx): read X-Forwarded-Proto / X-Forwarded-For
+    TRUSTED_PROXY_HOPS: int = 1  # SEC-16: how many proxies in front of us add to X-Forwarded-For; the caller is this many places from the END (1 = the last value)
     HSTS_MAX_AGE_S: int = 31536000  # one year
     RATE_LIMIT_ENABLED: bool = True  # SDS 17: rate limiting on authentication and KYC endpoints
     RATE_REGISTER_PER_MIN: int = 60  # per IP address
     RATE_LOGIN_PER_MIN: int = 60  # per IP address (login and token refresh)
+    RATE_PANIC_PER_10MIN: int = 20  # SEC-17: per account; generous, a real emergency must never be blocked
+    RATE_MESSAGES_PER_MIN: int = 60  # per account (text and voice messages)
+    RATE_CALLS_PER_MIN: int = 10  # per account (starting a call)
+    MAX_REQUEST_BYTES: int = 35_000_000  # SEC-18: a bigger request body is refused with 413 (the largest upload, a 30 MB clip, fits)
     LOGIN_FAIL_LIMIT: int = 8  # wrong passwords for one email within the window; then 429 for the rest of the window
     LOGIN_FAIL_WINDOW_S: int = 300
     OTP_FAIL_LIMIT: int = 5  # wrong phone codes / failed CNIC checks for one Guardian within the window

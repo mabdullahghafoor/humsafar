@@ -17,6 +17,7 @@ from fastapi import FastAPI
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.core import scheduler, transport
+from app.core.bodylimit import BodySizeLimitMiddleware
 from app.routers import account, alarm, analytics, appointments, audit, auth, booking, calls, camera, device_health, directory, emergency_contact, escalation, geofence, health, kyc, linkage, location, medication, messages, notifications, panic, permissions, records, reports, vitals, wearable, wellness
 from app.services import appointments_service, call_service, camera_clip_service, camera_service, device_health_service, escalation_service, external_contact_service, medication_service, notification_service, report_service, retention_service, wellness_service, wearable_service
 
@@ -67,6 +68,7 @@ app = FastAPI(
     openapi_url="/openapi.json" if _docs_on else None,
 )
 
+app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.MAX_REQUEST_BYTES)  # SEC-18: refuse huge request bodies (413)
 app.add_middleware(transport.TransportSecurityMiddleware)  # Task 6.5: https-only option, HSTS, hardening headers
 
 # Every error, from every endpoint, uses the SDS 11.2 error envelope.
