@@ -9,6 +9,7 @@
 | 00b | Launch (first app screen, login check) — **v0.1** | both | NFR-07 | Launch · Splash |
 | 01 | Welcome (role choice) | both | FR-A1 | Guardian App |
 | 02 | Log in (incl. error state) | both | FR-A1 | Guardian App |
+| 02b | Log in, signed-out notice (**new, v0.1**, 2 Dec) — the "You were signed out" banner after a `401 TOKEN_REVOKED` (logout or password change on another phone); see `../coverage/README.md`, section Change password and log out | both | SEC-06 | Guardian App, Dependent App |
 | 03 | Create account (incl. field validation states) — **v0.3** (consent line) | both | FR-A1 | Guardian App |
 | 03b | Privacy Policy (text screen) — **v0.1** | both | FR-A1 | Guardian App |
 | 03c | Terms (text screen) — **v0.1** | both | FR-A1 | Guardian App |
