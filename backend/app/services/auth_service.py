@@ -164,3 +164,24 @@ def refresh_tokens(db: Session, refresh_token: str) -> dict:
     _require_open(user)
     _require_active(db, user)
     return issue_token_pair(db, user)  # rotation: a fresh pair every refresh
+
+
+def change_password(db: Session, user: User, current_password: str, new_password: str) -> None:
+    """SEC-07: a signed-in person sets a new password.
+
+    A wrong current password is 403 WRONG_PASSWORD (not 401: the app must not read it as "the session ended").
+    Wrong tries share a lock like login (LOGIN_FAIL_LIMIT in LOGIN_FAIL_WINDOW_S). Tokens are stateless, so other
+    phones stay signed in until their tokens expire (known limitation, see docs/api/change_password_contract.md).
+    """
+    s = get_settings()
+    key = str(user.user_id)
+    ratelimit.blocked("change_pw_fail", key, s.LOGIN_FAIL_LIMIT, s.LOGIN_FAIL_WINDOW_S)
+    row = db.scalar(select(User).where(User.user_id == user.user_id).with_for_update())
+    if row is None or not security.verify_password(current_password, row.password_hash):
+        ratelimit.fail("change_pw_fail", key)
+        raise AppError(403, "WRONG_PASSWORD", "The current password is not correct.")
+    ratelimit.clear("change_pw_fail", key)
+    if security.verify_password(new_password, row.password_hash):
+        raise AppError(422, "PASSWORD_UNCHANGED", "The new password must be different from the current one.")
+    row.password_hash = security.hash_password(new_password)
+    db.commit()
