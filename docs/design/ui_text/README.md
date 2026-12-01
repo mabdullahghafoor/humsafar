@@ -1,8 +1,8 @@
-# UI text — English and Urdu (v0.9)
+# UI text — English and Urdu (v0.10)
 
 **Owner:** Sarim · **For:** Talha's Task 7.4 (full Urdu, NFR-09) and every screen built before it.
 
-`Humsafar_UI_Text_EN_UR_v0.9.xlsx` lists the fixed text of all high-fidelity screens (1.12, 2.8, 3.9, 4.9, 5.9 v0.2, 6.11 with 18c–18e v0.2, and the coverage screens 07b, 16, 30, 30b, 31, 32 with Home 20 v0.2) — 659 lines, one row per string, with:
+`Humsafar_UI_Text_EN_UR_v0.10.xlsx` lists the fixed text of all high-fidelity screens (1.12, 2.8, 3.9, 4.9, 5.9 v0.2, 6.11 with 18c–18e v0.2, and the coverage screens 07b, 16, 30, 30b, 31, 32 with Home 20 v0.2) — 659 lines, one row per string, with:
 
 | Column | Meaning |
 |---|---|
@@ -23,6 +23,7 @@ v0.6 (22 Oct 2026): camera 19–19d, 29, 29b (6.3 / 6.4), Analytics 16 and Summa
 v0.7 (9 Nov 2026): Urdu decisions after the app check (below): Guardian = سرپرست, Dependent = زیرِ نگہداشت فرد, Emergency = ایمرجنسی, Panic = مدد, Wellness check = خیریت کی جانچ; the 32 safety lines set to the final Urdu.
 v0.8 (9 Nov 2026): the other 48 differing lines decided too (review list v0.3); Fasting = نہار منہ (the app said روزہ, the religious fast).
 v0.9 (2 Dec 2026): 33 new lines for Change password (30d, 30e), the Change password row in Settings (30 v0.3), the Log out confirmations (30f Guardian, 32b Dependent) and the signed-out notice on Log in (02b), matched to `docs/api/change_password_contract.md` and `logout_contract.md` (SEC-07, SEC-06). **The Urdu of these 33 lines is a draft: it still needs the usual check** (Check column). 659 lines.
+v0.10 (2 Dec 2026): the Urdu of the 33 new lines is final (checked by Sarim, marked OK in the Check column). Two lines changed: `changepw.banner_sub` (now "یہ فون لاگ اِن رہے گا۔", same word as the Stay logged in button) and `changepw.err_long` (no "bytes"; asks for a shorter password). 659 lines.
 
 ## Urdu wording check, app vs. sheet (30 Oct 2026)
 
