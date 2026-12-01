@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.deps import get_current_user
 from app.models import User
-from app.schemas.auth import ChangePasswordOut, ChangePasswordRequest, LoginRequest, RefreshRequest, RegisterRequest, TokenResponse, UserOut
+from app.schemas.auth import ChangePasswordOut, ChangePasswordRequest, LoginRequest, LogoutOut, RefreshRequest, RegisterRequest, TokenResponse, UserOut
 from app.services import auth_service
 
 from app.core.ratelimit import per_ip
@@ -47,5 +47,17 @@ def me(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
 @router.post("/change-password", response_model=ChangePasswordOut)
 def change_password(body: ChangePasswordRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     """SEC-07: set a new password (current password required). The session stays signed in."""
-    auth_service.change_password(db, user, body.current_password, body.new_password)
-    return ChangePasswordOut()
+    tokens = auth_service.change_password(db, user, body.current_password, body.new_password)
+    return ChangePasswordOut(
+        access_token=tokens["access_token"],
+        refresh_token=tokens["refresh_token"],
+        token_type=tokens["token_type"],
+        expires_in=tokens["expires_in"],
+    )
+
+
+@router.post("/logout", response_model=LogoutOut)
+def logout(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """SEC-06: sign out on every phone. The access and refresh tokens stop working at once."""
+    auth_service.logout(db, user)
+    return LogoutOut()

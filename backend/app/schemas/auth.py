@@ -147,3 +147,12 @@ class ChangePasswordRequest(BaseModel):
 
 class ChangePasswordOut(BaseModel):
     changed: bool = True
+    # SEC-06: the phone that changes the password gets a fresh pair (its old tokens stop working).
+    access_token: str | None = None
+    refresh_token: str | None = None
+    token_type: str = "bearer"
+    expires_in: int | None = None
+
+
+class LogoutOut(BaseModel):
+    logged_out: bool = True

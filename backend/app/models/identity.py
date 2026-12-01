@@ -18,6 +18,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
     text,
+    Integer,
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
@@ -60,6 +61,8 @@ class User(Base):
     delete_after = Column(DateTime(timezone=True), nullable=True)
     purged_at = Column(DateTime(timezone=True), nullable=True)
     retention_hold = Column(Boolean, nullable=False, server_default=text("false"))
+    # SEC-06: raised by logout and change-password; a token is valid only while its `tv` claim equals this number.
+    token_version = Column(Integer, nullable=False, server_default=text("0"))
 
     guardian_profile = relationship(
         "GuardianProfile", back_populates="user", uselist=False
