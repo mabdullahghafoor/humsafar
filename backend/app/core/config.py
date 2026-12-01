@@ -133,6 +133,7 @@ class Settings(BaseSettings):
     DOCS_ENABLED: bool = True  # false hides /docs, /redoc and /openapi.json (SEC-10); they are also always hidden when ENVIRONMENT=production
     TRUST_PROXY_HEADERS: bool = False  # true only behind a trusted proxy (Render, nginx): read X-Forwarded-Proto / X-Forwarded-For
     TRUSTED_PROXY_HOPS: int = 1  # SEC-16: how many proxies in front of us add to X-Forwarded-For; the caller is this many places from the END (1 = the last value)
+    CLIENT_IP_HEADER: str = "true-client-ip"  # SEC-16: Render's edge overwrites this header with the real caller address (a faked one never reaches us). Used only when TRUST_PROXY_HEADERS is on; empty = not used.
     HSTS_MAX_AGE_S: int = 31536000  # one year
     RATE_LIMIT_ENABLED: bool = True  # SDS 17: rate limiting on authentication and KYC endpoints
     RATE_REGISTER_PER_MIN: int = 60  # per IP address
