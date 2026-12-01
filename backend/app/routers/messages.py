@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.deps import get_current_user
+from app.core.ratelimit import per_user
 from app.models import User
 from app.schemas.message import ConversationList, MessageIn, MessageList, MessageOut, ReadIn, ReadOut
 from app.services import messaging_service as svc
@@ -25,7 +26,7 @@ from app.services import messaging_service as svc
 router = APIRouter(prefix="/messages", tags=["Messages"])
 
 
-@router.post("", response_model=MessageOut, status_code=201)
+@router.post("", response_model=MessageOut, status_code=201, dependencies=[Depends(per_user("messages", "RATE_MESSAGES_PER_MIN"))])
 def send_message(body: MessageIn, response: Response, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     out = svc.send(db, user, body)
     if out.already_sent:
@@ -54,7 +55,7 @@ def read_messages(body: ReadIn, user: User = Depends(get_current_user), db: Sess
     return svc.mark_read(db, user, body)
 
 
-@router.post("/voice", response_model=MessageOut, status_code=201)
+@router.post("/voice", response_model=MessageOut, status_code=201, dependencies=[Depends(per_user("messages", "RATE_MESSAGES_PER_MIN"))])
 async def send_voice_message(
     response: Response,
     receiver_id: uuid.UUID = Form(...),

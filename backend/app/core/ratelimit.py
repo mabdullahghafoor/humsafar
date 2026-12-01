@@ -78,7 +78,9 @@ def client_ip(request: Request) -> str:
     if get_settings().TRUST_PROXY_HEADERS:
         xff = request.headers.get("x-forwarded-for")
         if xff:
-            return xff.split(",")[0].strip()
+            parts = [x.strip() for x in xff.split(",") if x.strip()]
+            if parts:  # SEC-16: count from the END. The first values are written by the caller and can be faked.
+                return parts[max(0, len(parts) - max(1, get_settings().TRUSTED_PROXY_HOPS))]
     return request.client.host if request.client else "unknown"
 
 
@@ -86,4 +88,14 @@ def per_ip(scope: str, limit_name: str):
     """FastAPI dependency: `Depends(per_ip("login", "RATE_LOGIN_PER_MIN"))`."""
     def dep(request: Request) -> None:
         hit(scope, client_ip(request), getattr(get_settings(), limit_name), 60)
+    return dep
+
+
+def per_user(scope: str, limit_name: str, window_s: int = 60):
+    """SEC-17: FastAPI dependency, a generous limit per signed-in account: `Depends(per_user("calls", "RATE_CALLS_PER_MIN"))`."""
+    from fastapi import Depends
+    from app.core.deps import get_current_user  # late import: deps must not be needed when this module is first loaded
+
+    def dep(user=Depends(get_current_user)) -> None:
+        hit(scope, str(user.user_id), getattr(get_settings(), limit_name), window_s)
     return dep

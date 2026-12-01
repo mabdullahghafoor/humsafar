@@ -20,6 +20,21 @@ _E164 = re.compile(r"^\+[1-9]\d{7,14}$")
 PASSWORD_MIN_LENGTH = 8
 PASSWORD_MAX_BYTES = 72  # bcrypt only uses the first 72 bytes
 
+# SEC-13: passwords that are on every attacker's first list. Compared in lower case. (Shorter ones are already refused by the length rule.)
+COMMON_PASSWORDS = frozenset(
+    """
+    12345678 123456789 1234567890 12345678910 87654321 11111111 00000000 88888888 12341234 123123123 112233445566
+    password password1 password12 password123 password1234 passw0rd p@ssw0rd p@ssword pass1234 password!
+    qwertyui qwerty123 qwertyuiop qwerty1234 qwer1234 asdfghjk asdfghjkl zxcvbnm1 1q2w3e4r 1qaz2wsx qazwsx123 1q2w3e4r5t
+    abc12345 abcd1234 abcdefgh abcdefg1 a1234567 aa123456 aaaaaaaa
+    iloveyou iloveyou1 iloveyou123 letmein1 letmein123 welcome1 welcome123 admin123 admin1234 administrator
+    monkey123 dragon123 football1 baseball1 superman1 trustno1 sunshine1 princess1 master123 shadow123
+    changeme changeme1 changeme123 test1234 testing123 default123 guest1234 login123 user1234 hello123 hello1234
+    pakistan pakistan1 pakistan123 karachi123 lahore123 allah123 muhammad1 muhammad123 bismillah
+    humsafar humsafar1 humsafar123 humsafar1234
+    """.split()
+)
+
 
 def normalize_phone(raw: str) -> str:
     """
@@ -76,6 +91,8 @@ class RegisterRequest(BaseModel):
             raise ValueError(f"Password must be at least {PASSWORD_MIN_LENGTH} characters.")
         if len(v.encode("utf-8")) > PASSWORD_MAX_BYTES:
             raise ValueError("Password is too long (maximum 72 bytes).")
+        if v.lower() in COMMON_PASSWORDS:
+            raise ValueError("This password is too common. Choose a different one.")
         return v
 
 
