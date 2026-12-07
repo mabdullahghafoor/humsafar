@@ -13,7 +13,6 @@ import uuid
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, File, Form, Query, Response, UploadFile
-from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -74,4 +73,4 @@ async def send_voice_message(
 
 @router.get("/{message_id}/audio")
 def get_audio(message_id: uuid.UUID, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    return FileResponse(svc.audio_file(db, user, message_id), media_type="application/octet-stream")
+    return Response(content=svc.audio_content(db, user, message_id), media_type="application/octet-stream")

@@ -25,6 +25,7 @@ HARDENING_HEADERS = [
     (b"referrer-policy", b"no-referrer"),
     (b"cross-origin-resource-policy", b"same-origin"),
     (b"permissions-policy", b"geolocation=(), camera=(), microphone=()"),
+    (b"cache-control", b"no-store"),  # SEC-31: nothing is cached; an endpoint that sets its own value keeps it
 ]
 
 
