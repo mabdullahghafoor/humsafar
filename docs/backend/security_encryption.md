@@ -10,7 +10,7 @@ Answers SDS section 17. Check any environment with `python -m app.scripts.securi
 | Medical record files | `RECORDS_STORAGE_DIR` | AES-256-GCM before saving, tampering detected | application, file level (FR-N2) |
 | Emergency camera clips | `CLIPS_STORAGE_DIR` | AES-256-GCM before saving | application, file level (FR-N2) |
 | Record titles / notes, manual vitals, band readings, location history, messages | PostgreSQL | encrypted at rest by the database host's disk encryption; TLS connection | database / storage layer (FR-N2) |
-| Voice message audio | `VOICE_STORAGE_DIR` | server disk, host volume encryption | storage layer |
+| Voice message audio | `VOICE_STORAGE_DIR` | AES-256-GCM before saving (SEC-24); files saved before 2 Dec 2026 stay readable and are not encrypted | application, file level (FR-N2) |
 | Client to server traffic | HTTPS | TLS 1.2+ at the host proxy; `ENFORCE_HTTPS`, HSTS, hardening headers | transport (FR-N1) |
 | Calls and live camera video | hosted RTC room (ZegoCloud) | encrypted in transit by the provider; **not** end-to-end | transport (FR-N1) |
 | Sessions | JWT access 15 min, refresh 7 days | signed (HS256) | application |
@@ -25,3 +25,7 @@ Why structured data is not encrypted per column: the values are read by SQL (ran
 
 ## What to say in the report
 "All traffic uses TLS. Audio and video are encrypted in transit through the video provider. Medical record files and emergency clips are encrypted with AES-256-GCM before storage; the database and its backups are encrypted at rest by the database host."
+
+
+## Changes after the first version
+- SEC-24 (2 Dec 2026): voice messages are encrypted with the same AES-256-GCM helper as records and clips. Older voice files were saved without encryption and are still played as they are. The Dependent CNIC is still stored as plain text in the database (open, needs a migration).

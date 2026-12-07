@@ -37,7 +37,7 @@ INVENTORY = [
     ("Medical record files (PDF / JPEG / PNG)", "RECORDS_STORAGE_DIR", "AES-256-GCM before saving (key RECORDS_ENCRYPTION_KEY); tampering is detected", "application, file level (FR-N2)"),
     ("Emergency camera clips", "CLIPS_STORAGE_DIR", "AES-256-GCM before saving (same key and cipher)", "application, file level (FR-N2)"),
     ("Record titles and notes, manual vitals, band readings, location history, messages", "PostgreSQL tables", "encrypted at rest by the database host's disk encryption (SDS 17: 'database/storage layer'); the connection uses TLS (sslmode=require). Not encrypted per column: the values are used by SQL range checks, geofence and analytics queries", "database / storage layer (FR-N2)"),
-    ("Voice message audio", "VOICE_STORAGE_DIR", "server disk, protected by the host's volume encryption (not in the FR-N2 list)", "storage layer"),
+    ("Voice message audio", "VOICE_STORAGE_DIR", "AES-256-GCM before saving (same key and cipher, SEC-24); files saved before 2 Dec 2026 are not encrypted", "application, file level (FR-N2)"),
     ("Client to server traffic", "HTTPS", "TLS 1.2+ ends at the host's proxy; ENFORCE_HTTPS refuses plain http, HSTS and hardening headers are sent", "transport (FR-N1)"),
     ("Calls and live camera video", "hosted RTC room (ZegoCloud)", "encrypted in transit by the provider; NOT end-to-end encrypted (clarification 140, 148)", "transport (FR-N1)"),
     ("Sessions", "JWT access (15 min) and refresh (7 days) tokens", "signed with JWT_SECRET_KEY (HS256)", "application"),

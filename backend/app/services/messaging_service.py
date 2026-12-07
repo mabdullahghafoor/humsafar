@@ -21,7 +21,7 @@ from app.models import Message, User
 from app.schemas.message import ConversationList, ConversationOut, MessageIn, MessageList, MessageOut, ReadIn, ReadOut
 from app.core.config import get_settings
 from app.services import notification_service as ns
-from app.services import permission_service, storage_service
+from app.services import crypto_service, permission_service, storage_service
 
 MODULE = "communication"
 PREVIEW = 80
@@ -170,7 +170,7 @@ def send_voice(db: Session, me: User, receiver_id: uuid.UUID, duration_s: int, d
     if ext is None:
         raise AppError(415, "UNSUPPORTED_AUDIO", "This is not a supported audio file (m4a/aac, mp3, ogg, webm, wav, amr).")
     store = storage_service.get_storage()
-    key = store.save(data, ext)
+    key = store.save(crypto_service.encrypt(data), ".bin")  # SEC-24: encrypted at rest, like records and clips
     stmt = (
         pg_insert(Message)
         .values(message_id=uuid.uuid4(), sender_id=me.user_id, receiver_id=other.user_id, type="priority_voice",
@@ -209,3 +209,14 @@ def audio_file(db: Session, me: User, message_id: uuid.UUID):
     if path is None:
         raise AppError(404, "AUDIO_NOT_FOUND", "The audio file is no longer available.")
     return path
+
+
+def audio_content(db: Session, me: User, message_id: uuid.UUID) -> bytes:
+    """SEC-24: the audio bytes, decrypted. Files saved before this change are not encrypted and are served as they are."""
+    raw = audio_file(db, me, message_id).read_bytes()
+    if raw[:3] != crypto_service.MAGIC:
+        return raw
+    try:
+        return crypto_service.decrypt(raw)
+    except crypto_service.DecryptError:
+        raise AppError(500, "AUDIO_UNREADABLE", "This voice message could not be read.")
