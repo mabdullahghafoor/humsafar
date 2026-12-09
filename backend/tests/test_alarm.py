@@ -12,7 +12,7 @@ from sqlalchemy import select
 
 from app.models import AuditLog, Notification
 from app.models.identity import PERMISSION_MODULES
-from app.services import push_service
+from app.services import alarm_service, push_service
 from tests.test_linkage import assert_error, auth, make_guardian
 from tests.test_location import team
 from tests.test_medication import other_dependent_token
@@ -203,3 +203,55 @@ def test_guardian_stopping_sends_no_notice_to_himself(client, db, push):  # N-18
     r = client.post(url(t, "/stop"), headers=auth(t["pt"]))
     assert r.status_code == 200, r.text
     assert [n for n in inbox(client, t["pt"])["items"] if n["type"] == "remote_alarm_ended"] == []
+
+
+# ------------------------------------------------------------ N-22: an alarm that runs out by itself
+
+def run_out(db, n):
+    p = dict(n.payload)
+    p["expires_at"] = (datetime.now(timezone.utc) - timedelta(seconds=1)).isoformat()
+    n.payload = p
+    db.commit()
+
+
+def test_an_alarm_that_ran_out_is_closed_and_the_guardian_is_told(client, db):
+    t = team(client)
+    a = start(client, t).json()
+    run_out(db, rows(db)[0])
+    assert alarm_service.sweep_expired(db) == 1
+    stop = [n for n in inbox(client, t["dt"])["items"] if n["type"] == "remote_alarm_stop"]
+    assert len(stop) == 1 and stop[0]["data"]["alarm_id"] == a["alarm_id"] and stop[0]["data"]["reason"] == "expired"
+    ended = [n for n in inbox(client, t["pt"])["items"] if n["type"] == "remote_alarm_ended"]
+    assert len(ended) == 1 and ended[0]["priority"] == "standard"
+    assert client.get(url(t), headers=auth(t["pt"])).json() == {"active": False, "alarm": None}
+    assert alarm_service.sweep_expired(db) == 0  # nothing is sent twice
+    assert len([n for n in inbox(client, t["pt"])["items"] if n["type"] == "remote_alarm_ended"]) == 1
+
+
+def test_an_alarm_that_is_still_sounding_is_left_alone(client, db):
+    t = team(client)
+    start(client, t)
+    assert alarm_service.sweep_expired(db) == 0
+    assert client.get(url(t), headers=auth(t["pt"])).json()["active"] is True
+    assert [n for n in inbox(client, t["pt"])["items"] if n["type"] == "remote_alarm_ended"] == []
+
+
+def test_an_alarm_the_guardian_stopped_himself_sends_nothing_more(client, db):
+    t = team(client)
+    start(client, t)
+    assert client.post(url(t, "/stop"), headers=auth(t["pt"])).status_code == 200
+    run_out(db, rows(db)[0])
+    assert alarm_service.sweep_expired(db) == 0
+    assert [n for n in inbox(client, t["pt"])["items"] if n["type"] == "remote_alarm_ended"] == []
+    assert len([n for n in inbox(client, t["dt"])["items"] if n["type"] == "remote_alarm_stop"]) == 1
+
+
+def test_a_new_alarm_is_not_hidden_by_the_old_one_being_closed(client, db):
+    t = team(client)
+    a = start(client, t).json()
+    run_out(db, rows(db)[0])
+    b = start(client, t)  # a new alarm starts before the sweep has closed the old one
+    assert b.status_code == 201 and b.json()["alarm_id"] != a["alarm_id"]
+    assert alarm_service.sweep_expired(db) == 1  # only the old one is closed
+    j = client.get(url(t), headers=auth(t["pt"])).json()
+    assert j["active"] is True and j["alarm"]["alarm_id"] == b.json()["alarm_id"]
