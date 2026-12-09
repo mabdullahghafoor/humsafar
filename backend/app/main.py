@@ -19,7 +19,7 @@ from app.core.errors import register_error_handlers
 from app.core import scheduler, transport
 from app.core.bodylimit import BodySizeLimitMiddleware
 from app.routers import account, alarm, analytics, appointments, audit, auth, booking, calls, camera, device_health, directory, emergency_contact, escalation, geofence, health, kyc, linkage, location, medication, messages, notifications, panic, permissions, records, reports, vitals, wearable, wellness
-from app.services import appointments_service, call_service, camera_clip_service, camera_service, device_health_service, escalation_service, external_contact_service, medication_service, notification_service, report_service, retention_service, wellness_service, wearable_service
+from app.services import alarm_service, appointments_service, call_service, camera_clip_service, camera_service, device_health_service, escalation_service, external_contact_service, medication_service, notification_service, report_service, retention_service, wellness_service, wearable_service
 
 # Without this, every log.info(...) in the services (MOCK SMS, MOCK PUSH, FCM) is dropped and Render logs show nothing.
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -34,6 +34,7 @@ scheduler.register("wellness_sweep", wellness_service.sweep)  # Task 3.4 (before
 scheduler.register("escalation_sweep", escalation_service.sweep)  # Task 3.5 (after the other sweeps, before the dispatch)
 scheduler.register("external_contact_sweep", external_contact_service.sweep)  # Task 3.8 (after the escalation sweep)
 scheduler.register("call_sweep", call_service.sweep)  # Task 4.4
+scheduler.register("alarm_expiry_sweep", alarm_service.sweep_expired)  # N-22 (an alarm that ran out by itself: stop to the phone, notice to the Guardian)
 scheduler.register("camera_sweep", camera_service.sweep)  # Task 6.3
 scheduler.register("camera_clip_sweep", camera_clip_service.sweep)  # Task 6.4
 scheduler.register("retention_sweep", retention_service.sweep)  # Task 6.7 (FR-O1)
