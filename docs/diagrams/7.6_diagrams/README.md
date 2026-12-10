@@ -1,11 +1,19 @@
-# 7.6 — Architecture and deployment diagrams, November 2026
+# 7.6 — Architecture and deployment diagrams, December 2026
 
 **Task:** 7.6 (documentation refresh) · **Owner:** Sarim · Each diagram is a PNG (slides, report) plus an SVG (editable: Figma, Inkscape or draw.io). Same style as `../1.14_diagrams/` and `../3.18_diagrams/`.
 
 | # | Diagram | Version | Based on |
 |---|---|---|---|
-| D1 | System Architecture (as built, Phases 1–7) | **v0.5** (replaces v0.4) | code on `dev`, migrations 0001–0022, QA results up to `debug-apk-1.9.5` |
-| D2 | Deployment (as deployed) | **v0.2** (replaces the Phase 9 target, v0.1 in 1.14) | staging server on Render, QA retests, Drift Register v0.11 |
+| D1 | System Architecture (as built, Phases 1–7) | **v0.6** (replaces v0.5) | code on `dev`, migrations 0001–0022, QA results up to `debug-apk-1.9.8` |
+| D2 | Deployment (as deployed) | **v0.3** (replaces v0.2; the Phase 9 target is v0.1 in 1.14) | staging server on Render, QA retests up to `debug-apk-1.9.8`, Drift Register v0.15 |
+
+## What changed in D1 (v0.5 → v0.6, 10 Dec)
+- Wearable band: the Bluetooth link is now tested (nRF Connect and the app end to end on 2 Dec, reconnect 3 of 3 under 30 s on 9 Dec). Heart rate and SpO2 still do not read (band report v1.1).
+- File storage: files are also kept as a database copy and survive a redeploy (F-26 fixed, verified 1 Dec; files uploaded before 30 Nov are not covered).
+- Title date updated to Dec 2026. Nothing else changed.
+
+## What changed in D2 (v0.2 → v0.3, 10 Dec)
+- App version shown is `debug-apk-1.9.8`; the wearable band box says Bluetooth tested, heart rate and SpO2 not reading; the note under the diagram says uploaded files survive a redeploy (F-26 fixed).
 
 ## What changed in D1 (v0.4 → v0.5)
 - Push is **real** since 9 Nov (Firebase FCM; F-16 fixed on the server). SMS (code 123456, D-44) and KYC are still mock; ZegoCloud carries calls and camera video with a real token.

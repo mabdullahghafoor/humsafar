@@ -146,6 +146,31 @@
 | `Humsafar_QA_Retest_debug-apk-1.9.6_v1.0.pdf` | Retest of Talha's 1.9.6 list | 28 Nov, two phones (Ali Android 13, Ammi Android 9): **6 verified, 5 partly fixed, 5 still open, 4 new.** Verified: F-18 (with Abdullah's server change), F-28, UI-17, UI-18, UI-22, SEC-20 quick check (login, Panic, records PDF). Partly fixed: N-17, UI-14, UI-20, UI-21, N-20. Open: F-13, F-24, F-29 (no ringing or answer screen on Ammi's phone), N-18, N-19. New: N-21, N-22 (Dependent's notifications cannot be cleared), P-09, P-10. Decision UI-16: remove the tagline line on Welcome. Band, Urdu and release-only security items not tested |
 | `Humsafar_QA_Backend_Retest_N-18_F-26_debug-apk-1.9.6_v1.1.pdf` | Retest of Abdullah's server changes (N-18, F-26) | 30 Nov to 1 Dec, same two phones: **N-18 verified on the server** (Ali is told when Ammi stops a remote alarm; no notice when Ali stops it himself; none at expiry, a known limitation). **F-26 verified:** a medical record and a voice message uploaded before the 6:00 pm redeploy still open afterwards (files from before 30 Nov are not covered). Push check after the token clean-up: PASS. F-13 and F-29 re-run after the 1 Dec server changes: both still open; timed re-run on 1 Dec morning (8:18 to 8:38 am): no wake-up for the alarm on a locked phone, and nothing appears during a call, only a missed-call notification afterwards. New for Talha: N-23, N-24, UI-23, N-25. O-1: server ruled out, phone-side cause not known. 32 screenshots |
 
+## debug-apk-1.9.7
+
+`results/debug-apk-1.9.7/`
+
+| File | Task | Status |
+|---|---|---|
+| `Humsafar_QA_Retest_debug-apk-1.9.7_v1.0.pdf` | Retest of Talha's 1.9.7 list | 2 Dec, two phones (Ali Android 13, Ammi Android 9), 54 screenshots: **11 verified, 8 partly fixed, 8 still open, 2 new.** Verified: N-25, N-23, N-18 (app side), UI-23, P-12, F-18, F-28, UI-17, UI-18, UI-22, Login. Partly fixed: N-24, N-17, N-21, N-20, UI-14, UI-20, UI-21, P-11. Open: F-29, F-24, F-13, N-22, UI-19, P-09, P-10, SEC-15. New: N-26 (call notification stays after the call ends), UI-24 (+ button covers the delete icon of the last medicine row) |
+
+## debug-apk-1.9.7-band-test
+
+`results/debug-apk-1.9.7-band-test/`
+
+| File | Task | Status |
+|---|---|---|
+| `Humsafar_QA_Band_Tests_debug-apk-1.9.7-band-test_v1.0.pdf` | 8.3 | Band tests of 8 and 9 Dec: desk test PASS, placement test FAIL (heart rate and SpO2 stay 0 with a finger on the sensor), reconnect test 8.3 PASS (3 of 3 runs under 30 s, only after tapping Reconnect). Replaced by v1.1 below; kept as the first record |
+| `Humsafar_QA_Band_Tests_debug-apk-1.9.7-band-test_v1.1.pdf` | 8.3 | v1.1 (10 Dec) adds the firmware v0.5 checks: start-up and Bluetooth PASS, reset with the EN button PASS (the board has EN and BOOT buttons), finger detection FAIL at all five light strengths (7.6 to 50 mA). Suspect the MAX30100 module or its soldering; for Abdullah |
+
+## debug-apk-1.9.8
+
+`results/debug-apk-1.9.8/`
+
+| File | Task | Status |
+|---|---|---|
+| `Humsafar_QA_Retest_debug-apk-1.9.8_v1.0.pdf` | Retest of Talha's 1.9.8 list | 10 Dec, two phones (Ali Android 13, Ammi Android 9), 40 screenshots: **7 passed, 5 failed, 6 not tested.** Failed: F-29 (no call screen on Ammi, 2 of 2), F-13 (locked-screen alarm screen stays black), F-24, N-22 (Ammi's alarm notification cannot be cleared), N-24 (double alarm on one of two runs). Passed: account menu, Logout confirmation, Change password screen, UI-24, P-09, Heart Rate chip, Bluetooth-off prompt. Not tested: N-26, O-16, SEC-22, Reconnect button, UI-19, N-20. Battery check (NFR-02) 2% in 61 minutes on Wi-Fi only; 4G still to do. **New:** N-27 (Directory default lists stop at 20 rows, Medium), UI-25 (Change password label "Confirm Password", Low) |
+
 **Versions:** v1.0 = matched to merged contracts and ready to run. v0.x = draft written ahead of time; it is updated when the matching backend contract lands, and the old version is removed from this folder.
 
 Working Word files are kept in Google Drive (`Humsafar/02_QA`); only PDFs are added here.
