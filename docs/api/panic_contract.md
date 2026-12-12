@@ -6,7 +6,7 @@ For Talha (Panic Mode screen 3.11, Guardian alert screens) and Sarim (mockups, Q
 1. The **Dependent** presses one big button: `POST /dependents/{id}/panic`. No body, no extra check.
 2. The server tells **every linked Guardian** (Primary and all Secondaries) at once with a **critical** notification, `type: "panic"`, title "PANIC ALERT". **Permissions do not matter.** This is the one deliberate exception to the permission model.
 3. Only one panic is open at a time. Pressing again changes nothing (`already_active: true`), so a double tap is safe.
-4. If no Guardian opens the alert in time, the escalation chain (see `escalation_contract.md`) moves it to the external-contact level. Opening it (`POST /escalations/{event_id}/acknowledge`) stops that.
+4. If no Guardian opens the alert in time, the escalation chain (see `escalation_contract.md`) moves it to the external-contact level. Opening it, by tapping the notification (`POST /notifications/{id}/acknowledge`) or calling `POST /escalations/{event_id}/acknowledge` directly, stops that, and sets `acknowledged_at` on this Panic reply immediately, by either endpoint.
 5. It ends when the **Dependent** says "I am safe" or the **Primary Guardian** closes it: `POST /dependents/{id}/panic/resolve`.
 6. When it ends, everyone who was told gets a standard all-clear ("Panic alert closed").
 

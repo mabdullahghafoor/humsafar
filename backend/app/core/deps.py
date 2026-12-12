@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.errors import AppError
-from app.core.security import ACCESS, decode_token
+from app.core.security import ACCESS, decode_token, require_current_version
 from app.models import GuardianProfile, User
 
 # auto_error=False so a missing header returns OUR error envelope, not FastAPI's default.
@@ -38,6 +38,9 @@ def get_current_user(
         raise AppError(
             401, "TOKEN_INVALID", "Invalid authentication token.", headers={"WWW-Authenticate": "Bearer"}
         )
+    require_current_version(payload, user)  # SEC-06: a logged-out or older token stops here
+    if user.closed_at is not None:  # Task 6.7: a closed account stops working at once, whatever token it still holds
+        raise AppError(403, "ACCOUNT_CLOSED", "This account has been closed.")
     return user
 
 

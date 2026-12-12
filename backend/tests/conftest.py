@@ -26,8 +26,23 @@ from sqlalchemy.orm import sessionmaker
 from app.core.config import get_settings
 from app.core.database import Base, get_db
 from app.main import app
+from app.services import storage_service
 
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
+
+
+def _no_db_session():
+    raise RuntimeError("no test database in this test: the storage copy must never reach the real database")
+
+
+storage_service.SESSION_FACTORY = _no_db_session
+
+
+def forget_stored_copies():
+    """Test helper: also lose the database copies, so a file is really gone (disk and database)."""
+    with storage_service._session() as s:
+        s.execute(text("DELETE FROM stored_files"))
+        s.commit()
 
 
 @pytest.fixture(scope="session")
@@ -44,9 +59,20 @@ def engine():
 
     Base.metadata.drop_all(eng)
     Base.metadata.create_all(eng)
+    storage_service.SESSION_FACTORY = sessionmaker(bind=eng, autoflush=False, autocommit=False)
     yield eng
+    storage_service.SESSION_FACTORY = _no_db_session
     Base.metadata.drop_all(eng)
     eng.dispose()
+
+
+@pytest.fixture(autouse=True)
+def _no_rate_limit(monkeypatch):
+    """Rate limits (Task 6.5) are off for the ordinary tests, which sign up and log in hundreds of times; tests/test_hardening.py turns them on."""
+    from app.core import ratelimit
+    monkeypatch.setattr(get_settings(), "RATE_LIMIT_ENABLED", False)
+    ratelimit.reset()
+    yield
 
 
 @pytest.fixture()
@@ -78,3 +104,15 @@ def client(engine, db):
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()
+
+
+# Task 6.6 (FR-N3): every audit row must say which Dependent it is about, or the Primary cannot read it.
+# This guard runs in every test of the suite, so a new write site that forgets `dependent_id` fails at once.
+from sqlalchemy import event as _event  # noqa: E402
+from app.models import AuditLog as _AuditLog  # noqa: E402
+
+
+@_event.listens_for(_AuditLog, "before_insert")
+def _audit_needs_dependent(mapper, connection, target):
+    if target.dependent_id is None:
+        raise AssertionError(f"audit row '{target.action}' was written without dependent_id (Task 6.6)")

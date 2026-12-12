@@ -417,6 +417,16 @@ def test_unregister_only_removes_your_own_token(client, db):
     assert db.scalar(select(func.count()).select_from(PushToken)) == 0
 
 
+def test_a_dead_token_is_deleted_and_other_phones_are_kept(client, db):
+    t = zone_team(client)
+    client.put("/devices/push-token", json={"token": TOKEN_P}, headers=auth(t["pt"]))
+    client.put("/devices/push-token", json={"token": TOKEN_S}, headers=auth(t["st"]))
+    push_service._forget_dead_tokens([TOKEN_P])
+    db.expire_all()
+    assert db.scalars(select(PushToken.token)).all() == [TOKEN_S]  # the dead one is gone, the other phone stays
+    push_service._forget_dead_tokens([])  # nothing to delete: no error
+
+
 def test_push_token_validation_and_login_required(client):
     t = zone_team(client)
     assert_error(client.put("/devices/push-token", json={"token": "short"}, headers=auth(t["pt"])), 422, "VALIDATION_ERROR")

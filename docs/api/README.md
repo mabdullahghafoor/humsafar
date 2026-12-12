@@ -27,6 +27,13 @@ All bodies are JSON. The server is Abdullah's `backend/`.
 | `emergency_contact_contract.md` | External Emergency Contact: the ONE person outside the app, texted when no Guardian answers |
 | `messaging_contract.md` | Text and priority voice messages between a Guardian and a Dependent: send, history, conversations, read receipts, safe retry, audio download |
 | `call_contract.md` | Voice and video calls: start, ring, accept / decline / end, join token for ZegoCloud, history, timeouts |
+| `booking_contract.md` | Home-care booking requests and the shared Activity Timeline (6.2) |
+| `camera_contract.md` | Camera pairing, on-demand live viewing, permission gate (6.3) |
+| `audit_contract.md` | Activity history / audit log, Primary Guardian only (6.6) |
+| `account_contract.md` | Close and reopen accounts, 60-day retention (6.7) |
+| `analytics_contract.md` | Adherence and vitals trends for the Guardian dashboard (7.1) |
+| `reports_contract.md` | Weekly / monthly summary reports as PDF (7.2) |
+| `directory_contract.md` | Healthcare directory and home-care provider directory: search, filters, nearby, details (6.1) |
 | `wearable_contract.md` | Wearable band (mock data first): pair, sync readings, status, "no data" notice, demo data (5.4) |
 | `vitals_contract.md` | Manual vitals (blood pressure, sugar, SpO2, temperature): save, list, latest, delete, separate / combined PDF (5.3) |
 | `records_contract.md` | Medical Vault: records with files (encrypted), notes, PDF export (complete / year / month), doctor-shareable 72 h link, per-category access for a Secondary (5.2) |
@@ -121,6 +128,23 @@ All bodies are JSON. The server is Abdullah's `backend/`.
 | POST / GET / DELETE `/dependents/{id}/wearable` | Dependent or Primary (GET: health-data readers) | Pair the band / band status / unpair (5.4) |
 | POST `/dependents/{id}/wearable/sync` | the Dependent's own phone | Send a batch of band readings |
 | POST `/dependents/{id}/wearable/mock` | Dependent or Primary | Demo: make fake heart-rate readings |
+| GET `/directory/organizations` | any signed-in user | Healthcare directory: search (`q`), `type`, `city`, `open_24h`, nearby (`lat`+`lng`, `radius_km`), paging (6.1) |
+| GET `/directory/organizations/types` / `/{org_id}` | same | Types with counts / one organization |
+| GET `/directory/providers` | same | Home-care providers: `q`, `specialization`, `city`, `min_charge`, `max_charge`, `sort`, paging |
+| GET `/directory/providers/specializations` / `/{provider_id}` | same | Specializations with counts / one provider |
+| POST / GET `/dependents/{id}/bookings` | the Dependent, or a Guardian with `health_records` | Ask a listed provider for a visit / list requests (`status`) (6.2) |
+| GET `/dependents/{id}/bookings/{request_id}` | same | One request |
+| POST `/dependents/{id}/bookings/{request_id}/confirm` / `complete` / `cancel` | the person who asked, or the Primary | Change the request's status |
+| POST `/dependents/{id}/directory/contacts` | the Dependent, or a Guardian with `health_records` | Log "contacting this organization" (the app then opens the dialer) |
+| GET `/dependents/{id}/activity` | same | The unified Activity Timeline (`type`, `from`, `to`, paging) |
+| POST / GET / DELETE `/dependents/{id}/camera` | pair: the Dependent or the Primary; status: the Dependent, the Primary, a Secondary with `camera_viewing` | Pair the camera phone / status / unpair (6.3) |
+| POST `/dependents/{id}/camera/heartbeat` | the Dependent's own phone | "Is anyone watching?" The phone publishes only when `should_publish` |
+| GET / DELETE `/dependents/{id}/camera/stream` | the Primary, or a Secondary with `camera_viewing` | Start or renew watching (returns the join token) / stop watching |
+| GET `/dependents/{id}/camera/viewing` | the Dependent | Who is watching now (FR-K1.3 indicator) |
+| POST `/dependents/{id}/camera/clips/{clip_id}` | the Dependent's own phone | Upload the emergency clip (MP4/WebM, 30 MB) asked for in the heartbeat (6.4) |
+| GET `/dependents/{id}/camera/clips` / `/{clip_id}` | the Dependent, the Primary, a Secondary with `camera_viewing` | List clips (`status`, paging) / one clip |
+| GET `/dependents/{id}/camera/clips/{clip_id}/video` | same | Download the decrypted video (Guardian downloads are audited) |
+| DELETE `/dependents/{id}/camera/clips/{clip_id}` | the Dependent, the Primary | Delete a clip |
 | GET `/shared/records/{token}` | **anyone with the link (no login)** | The doctor's read-only PDF |
 | POST / GET `/dependents/{id}/appointments` | the Dependent, or a Guardian with `health_records` | Add / list appointments (`when` = `upcoming` / `past` / `all`) |
 | GET / PATCH / DELETE `/dependents/{id}/appointments/{appointment_id}` | same | One / change / delete |
@@ -136,8 +160,10 @@ Every error has the same shape; branch on `error.code`, never on `message`:
 | Status | Codes |
 |---|---|
 | 400 | `CONFIRM_TOKEN_EXPIRED`, `CONFIRM_TOKEN_INVALID`, `INVITE_EXPIRED`, `INVITE_INVALID`, `OTP_INVALID`, `PRIMARY_NOT_GOVERNABLE` |
+| 429 | `TOO_MANY_REQUESTS` (Task 6.5): too many wrong passwords for one email (8 in 5 minutes), too many wrong phone codes (5 in 5 minutes), or too many login / register calls from one address (60 per minute). `Retry-After` header and `details.retry_after_s` say how long to wait; show "try again in N seconds" |
+| 400 | `HTTPS_REQUIRED` (only when the server runs with `ENFORCE_HTTPS=true`): use https |
 | 401 | `NOT_AUTHENTICATED`, `INVALID_CREDENTIALS`, `TOKEN_EXPIRED` (call refresh, retry once), `TOKEN_INVALID`, `TOKEN_WRONG_TYPE` |
-| 403 | `RECORD_MODIFY_DENIED`, `SHARE_MODIFY_DENIED`, `CATEGORY_NOT_ALLOWED`, `ACCOUNT_NOT_ACTIVATED`, `FORBIDDEN`, `GUARDIAN_NOT_VERIFIED`, `INVITE_NOT_FOR_YOU`, `MODULE_ACCESS_DENIED`, `NOT_LINKED_TO_DEPENDENT`, `NOT_PRIMARY_GUARDIAN`, `PRIMARY_CANNOT_ACCEPT_INVITE`, `SECONDARY_CANNOT_LINK` |
+| 403 | `RECORD_MODIFY_DENIED`, `SHARE_MODIFY_DENIED`, `CATEGORY_NOT_ALLOWED`, `ACCOUNT_NOT_ACTIVATED`, `ACCOUNT_CLOSED` (Task 6.7), `WRONG_PASSWORD` (Task 6.7), `FORBIDDEN`, `GUARDIAN_NOT_VERIFIED`, `INVITE_NOT_FOR_YOU`, `MODULE_ACCESS_DENIED`, `NOT_LINKED_TO_DEPENDENT`, `NOT_PRIMARY_GUARDIAN`, `PRIMARY_CANNOT_ACCEPT_INVITE`, `SECONDARY_CANNOT_LINK` |
 | 404 | `RECORD_NOT_FOUND`, `NO_FILE`, `FILE_NOT_FOUND`, `SHARE_NOT_FOUND`, `APPOINTMENT_NOT_FOUND`, `NOT_FOUND`, `DEPENDENT_NOT_FOUND`, `DOSE_NOT_FOUND`, `EMERGENCY_CONTACT_NOT_FOUND`, `GEOFENCE_NOT_FOUND`, `MEDICATION_NOT_FOUND`, `NO_DOSE_DUE`, `NOTIFICATION_NOT_FOUND`, `SECONDARY_NOT_FOUND`, `ESCALATION_NOT_FOUND`, `WELLNESS_CHECK_NOT_FOUND` |
 | 409 | `RECORDS_LIMIT`, `SHARE_LIMIT`, `APPOINTMENT_EXISTS`, `APPOINTMENTS_LIMIT`, `APPOINTMENT_CANCELLED`, `ALREADY_ESCALATED`, `ALREADY_LINKED`, `ALREADY_REGISTERED`, `ALREADY_VERIFIED`, `CNIC_ALREADY_REGISTERED`, `DOSE_ALREADY_CONFIRMED`, `EMAIL_ALREADY_REGISTERED`, `GEOFENCE_LIMIT_REACHED`, `GUARDIAN_CAP_REACHED`, `INVITEE_NOT_ELIGIBLE`, `MEDICATION_LIMIT_REACHED`, `NO_ACTIVE_ALARM`, `NO_ACTIVE_PANIC`, `NO_OPEN_ALERT`, `SCHEDULE_ALREADY_EXISTS`, `WELLNESS_LIMIT_REACHED`, `WELLNESS_TIME_EXISTS`, `PHONE_ALREADY_REGISTERED`, `PRIMARY_ALREADY_EXISTS` |
 | 410 | `SHARE_EXPIRED`, `SHARE_REVOKED` (the doctor link) |

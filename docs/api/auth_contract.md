@@ -52,10 +52,12 @@ Guardians can log in right after registering. Feature gating by verification (FR
 
 ### POST /auth/refresh  → 200
 Request: `{ "refresh_token": "jwt" }`. Response: same shape as login (a **new pair**; store the new refresh token and discard the old one).
-Errors: 401 `TOKEN_EXPIRED` (send user to login), 401 `TOKEN_INVALID`, 401 `TOKEN_WRONG_TYPE` (an access token was sent), 403 `ACCOUNT_NOT_ACTIVATED`.
+Errors: 401 `TOKEN_EXPIRED` (send user to login), 401 `TOKEN_INVALID`, 401 `TOKEN_WRONG_TYPE` (an access token was sent), 403 `ACCOUNT_NOT_ACTIVATED`, 403 `ACCOUNT_CLOSED` (Task 6.7: the account was closed; every call with its old tokens answers this too; see `account_contract.md`).
 
 ### GET /auth/me  → 200  (helper beyond the SDS list)
 Header `Authorization: Bearer <access_token>`. Returns the user object above. Useful to restore the session on app start.
+Rate limits (Task 6.5): login, register and refresh can answer `429 TOO_MANY_REQUESTS` (8 wrong passwords for one email within 5 minutes, or 60 calls per minute from one address); the `Retry-After` header and `details.retry_after_s` give the seconds to wait. The same applies to wrong phone codes in `verify-phone/confirm` and to wrong passwords in `kyc-verify`.
+
 Errors: 401 `NOT_AUTHENTICATED` (no header), 401 `TOKEN_EXPIRED` (call `/auth/refresh`, retry once), 401 `TOKEN_INVALID`, 401 `TOKEN_WRONG_TYPE`.
 
 ## 3. Tokens

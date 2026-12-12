@@ -18,6 +18,7 @@ from sqlalchemy import func, select, update
 from app.core.config import get_settings
 from app.models import AuditLog, MedicalRecord, RecordShare
 from app.services import records_service
+from tests.conftest import forget_stored_copies
 from tests.test_linkage import PASSWORD, PHOTO, assert_error, auth, link, make_guardian, make_dependent
 from tests.test_location import team
 from tests.test_messaging import msgteam
@@ -471,6 +472,7 @@ def test_a_missing_file_gives_404(client, store):
     t = team(client)
     rec = ok(add(client, t["pt"], t["dep"], file=PDF))
     files_on_disk(store)[0].unlink()
+    forget_stored_copies()
     assert_error(client.get(rec["file_path"], headers=auth(t["pt"])), 404, "FILE_NOT_FOUND")
     assert export(client, t["pt"], t["dep"]).status_code == 200  # the export still works
 

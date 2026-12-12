@@ -1,6 +1,6 @@
 # Humsafar Progress Tracker
 
-Maintained by Abdullah's Claude session; updated at the end of every backend task. Last updated: 2026-10-20.
+Maintained by Abdullah; updated at the end of every backend task. Last updated: 2026-12-12 (SEC-24, N-22, real directory data, band rows 5.5 and 2.4 brought up to date after the Bluetooth tests of 2, 9 and 10 Dec).
 Statuses: Done = merged into `dev`.
 
 ## Backend (Abdullah)
@@ -15,7 +15,7 @@ Statuses: Done = merged into `dev`.
 | 1.5 | Guardian-Dependent linkage + caps, invitations (+ contract `docs/api/linkage_contract.md`) | Done |
 | 1.6 | Permission dashboard + access gate (+ contract `docs/api/permissions_contract.md`) | Done |
 | 1.7 | One consolidated Postman collection with examples + API index (`docs/api/README.md`) | Done |
-| ICP-1 | Register, KYC, link, permissions: handled asynchronously (no live demo); waiting for Talha and Sarim replies | In progress |
+| ICP-1 | Register, KYC, link, permissions: run 26 to 29 Oct on real phones, 22 / 23 steps passed, signed off (`docs/qa/results/debug-apk-1.7/`) | Done |
 | 2.1 | Location ingestion + adaptive frequency, latest + history (+ contract `docs/api/location_contract.md`) | Done |
 | 2.2 | Geofence CRUD (max 10 zones) + breach detection (+ contract `docs/api/geofence_contract.md`) | Done |
 | 2.3 | Battery alert (15%), offline detection (10 min), device-health read, background job runner (+ contract `docs/api/device_health_contract.md`) | Done |
@@ -36,14 +36,40 @@ Statuses: Done = merged into `dev`.
 | 5.1 | Medical vault (records + encrypted files, PDF export complete / year / month, 72 h doctor link) and appointments with reminders (migration 0012; contracts `records_contract.md`, `appointment_contract.md`) | Done (PR #47) |
 | 5.2 | Field-level access on records: the Primary hides single record categories from a Secondary, per Dependent (migration 0013; section in `records_contract.md`) | Done (PR #51) |
 | 5.3 | Manual vitals (blood pressure, sugar, SpO2, temperature): save, list, latest, delete, unit conversion, separate or combined PDF, doctor link can include vitals (migration 0014; contract `vitals_contract.md`) | Done (PR #58) |
-| 5.4 | Wearable band with mock data: pair / unpair, sync of heart rate (+ SpO2, temperature), status, "no data" detection with a standard notification, demo-data endpoint, daily band summary in the PDFs (migration 0015; contract `wearable_contract.md`) | In review (PR) |
-| 2.4 | BLE integration spike | **Open, parked**: needs a real Android phone (planned at a teammate's home with the camera-phone setup, 6.10) |
+| 5.4 | Wearable band with mock data: pair / unpair, sync of heart rate (+ SpO2, temperature), status, "no data" detection with a standard notification, demo-data endpoint, daily band summary in the PDFs (migration 0015; contract `wearable_contract.md`) | Done (PR #59) |
+| 5.5 | Real wearable band integration | **In progress**: the app side (Bluetooth scan, live readings, sync) was built by Talha on 26 Nov against the 9-byte packet spec. **Bluetooth works end to end:** nRF Connect check on 2 Dec (Talha: band shows as "Humsafar Band", custom service `7d1c0001-...`, data characteristic `7d1c0002-...` READ + NOTIFY with real changing values) and the reconnection test 8.3 passed 3 of 3 on 9 Dec (Sarim: connected 2.8 to 3.5 s after the Reconnect tap; the app does not reconnect by itself). Temperature and steps are read. The band runs firmware **v0.5** (flashed by Sarim on 10 Dec; source in `firmware/humsafar_band/humsafar_band.ino`). **Open problem:** heart rate and SpO2 always read 0 (`finger=no`) with a finger on the sensor, at all five sensor light strengths (tested 8 to 10 Dec, report `Humsafar_QA_Band_Tests`); the red LED is lit, so the sensor has power; a faulty MAX30100 module or its soldering is suspected, to be checked with a raw-value test and then re-solder or replace. One unexplained Bluetooth drop on 8 Dec. Next: fix the heart rate sensor, then `WEARABLE_MOCK_ENABLED=false` |
+| 6.1 | Healthcare directory (hospitals, ambulances, pharmacies...) and home-care provider directory: list, search, filters, "nearby", details, starting content (migration 0016; contract `directory_contract.md`) | Done (PR #60) |
+| 6.2 | Home-care booking requests (pending, confirmed, completed, cancelled) and the shared Activity Timeline for organization contacts and bookings (migration 0017; contract `booking_contract.md`) | Done (PR #67) |
+| 6.3 | Camera pairing and live viewing: spare phone in camera mode publishes into a private video room only while a Guardian watches; Primary always, Secondary needs `camera_viewing`; viewing sessions with renewal, viewer limit, "being viewed" indicator and notices (migration 0018; contract `camera_contract.md`) | Done (PR #70) |
+| 6.4 | Event-triggered clip capture: Panic Mode or Remote Alarm asks the camera phone to record a short clip; upload, encrypted storage, list, download (audited), delete (migration 0019; contract `camera_contract.md`) | Done (PR #72) |
+| 6.5 | Encryption and transport formalization: https-only option, HSTS and security headers, production start-up checks, rate limits on login / OTP / KYC (SDS 17), encryption audit script and data inventory (`docs/backend/security_encryption.md`) | Done (PR #73) |
+| 6.6 | Audit log reading (FR-N3): every audit row now names its Dependent (migration 0020, old rows filled in); `GET /dependents/{id}/audit-log` for the Primary Guardian only, newest first, filters and paging (contract `audit_contract.md`) | Done (PR #74) |
+| 6.7 | Data retention job (FR-O1): a Guardian closes their account, the Primary closes a Dependent's; closed accounts stop working at once and the background job deletes / anonymizes the data after 60 days (audit trail kept 365 days longer, hold flag for disputes), reopen within the period (migration 0021; contract `account_contract.md`, guide `data_retention.md`) | Done (PR #75) |
+| 7.1 | Analytics aggregation (FR-Q1): adherence rate, per-day and per-medicine, change against the previous period, streak; vitals min / max / average / latest / daily / trend for blood pressure, sugar, SpO2, temperature, heart rate (manual and band together); Guardians only, by permission; one combined call for the dashboard (no migration; contract `analytics_contract.md`) | Done (PR #76) |
+| 7.2 | Summary reports (FR-Q2): a Guardian switches a weekly or monthly report on per Dependent; the background job makes the PDF of the last finished week / month (adherence + vitals trends from 7.1, only the parts the Guardian may see), stores it encrypted and sends a notification; make-one-now, list, download, delete; reports are deleted with the account (migration 0022; contract `reports_contract.md`) | Done (PR #77) |
+| SEC-06 | Logout from every phone: `users.token_version` (migration 0024), every token carries `tv`, `POST /auth/logout`, change-password signs the other phones out (contract `logout_contract.md`) | Done, live on Render |
+| SEC-07 | `POST /auth/change-password` with the shared password rules and a lock after 8 wrong tries (contract `change_password_contract.md`) | Done, live on Render |
+| SEC-24 | Voice messages encrypted at rest (AES-256-GCM, same helper as records and clips); older voice files stay readable; `Cache-Control: no-store` on every response (part of SEC-31). PR on 7 Dec | Done, live on Render |
+| N-22 | An alarm that runs out by itself is closed by a job (every 60 s): stop to the Dependent's phone (reason `expired`) and an "Alarm ended" notice to the Guardian; also fixes a stop for an old alarm hiding a newer alarm. 4 new tests (813 passed in total) | Done 10 Dec, live on Render. Sarim's retest on 1.9.8: Guardian side works; the stuck notification on the Dependent's phone and the "Alarm stopped" label are app side (Talha) |
+| 6.1 data | Real Karachi directory loaded (migration 0025): 19 places and 2 home-care services from Sarim's checked sheet v1.1; demo entries and Aman 1021 hidden, not deleted | Done 10 Dec. Open: the default list shows 20 rows (`limit` default 20, maximum 100); the app should ask for `limit=100` (finding N-27, Talha) |
+| 8.2 | Performance, server part: remote alarm command median 366 ms (95th 432 ms, 20 runs), 3 Guardians no real slowdown (`performance_8_2.md`) | Done 1 Dec. Open: the 4G / phone part of NFR-01 and the battery test NFR-02 (Sarim, Talha) |
+| 2.4 | BLE integration spike | **Done** for the link: Bluetooth proven on real Android phones (nRF Connect 2 Dec; reconnection test 8.3 passed 3 of 3 on 9 Dec, Reconnect tap needed). Background reconnect without a tap is not built in the app (Talha's decision) |
 
 ## Frontend (Talha) — kept in his own repo `humsafar-talha-frontend`
-Last known from his tracker (2026-08-12): Tasks 0.4 and 1.8 to 1.11 done in his repo. Talha: please keep this section current. The frontend folder is folded into `frontend/` here at each Integration Checkpoint.
+The Flutter app is built in Talha's repo and handed out as debug APKs (latest tested: `debug-apk-1.9.5`, 26 Nov). All screens up to Phase 7 are built; open app findings (incoming calls, alarm on a locked phone, duplicate notices, signed release build) are in `docs/qa/results/debug-apk-1.9.5/`. Talha's own tracker is the source for task status. The frontend folder is folded into `frontend/` here at each Integration Checkpoint.
 
 ## Design / QA / Docs (Sarim)
-Not tracked in this file yet. Sarim: please add your task status here.
+Tracked in the team's shared tracker. Designs are in `docs/design/`, test cases and results (one folder per APK build, security results kept separately) in `docs/qa/`, drift register and design history in `docs/reports/`.
+
+## Waiting for hardware or a physical Android phone
+Kept up to date by Abdullah; reminded as soon as the hardware or an Android phone is available.
+| Item | Needs | Blocks |
+|---|---|---|
+| 2.4 BLE integration spike | Done (see row 2.4 above) | Nothing |
+| 5.5 Real band integration | A working heart rate sensor on the band (heart rate and SpO2 read 0; re-solder or replace the MAX30100) | Live band data; switch `WEARABLE_MOCK_ENABLED=false` afterwards |
+| Step count (FR-H2) | The sensor list (clarification 89) | Nothing else |
+| 6.10 Spare phone in camera mode | A second Android phone (with Talha) | Live camera view demo (ICP-6) |
+| Real ZegoCloud call test on two phones | A new ZegoCloud account (the old one has shown Expired since 18 Nov; Abdullah, under the project email), its App ID and Server Secret on Render, an app build with the new App ID (Talha), and a fix for the incoming-call screen (finding F-29, Talha) | Voice / video calls in ICP-4 and the camera room |
 
 ## Open decisions and blockers
-See `docs/backend/sds_clarifications.md`. Currently open: Firebase project for real push (Talha, Task 3.14, item 29), SDS 11.1/11.3 KYC auth and Guardian OTP timing (team confirmation), Dependent consent when a Guardian links (item 9), no way to remove a Guardian (item 12).
+See `docs/backend/sds_clarifications.md`. Real push works (checked on real phones, 9 Nov). The hosted server runs on Render in staging mode with mock phone codes and a free database that ends on 24 Dec 2026, so a plan is needed after that date. Currently open: SDS 11.1/11.3 KYC auth and Guardian OTP timing (team confirmation), Dependent consent when a Guardian links (item 9), no way to remove a Guardian (item 12).

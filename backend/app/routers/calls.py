@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.deps import get_current_user
+from app.core.ratelimit import per_user
 from app.models import User
 from app.schemas.call import CallIn, CallList, CallOut
 from app.services import call_service as svc
@@ -24,7 +25,7 @@ from app.services import call_service as svc
 router = APIRouter(prefix="/calls", tags=["Calls"])
 
 
-@router.post("", response_model=CallOut, status_code=201)
+@router.post("", response_model=CallOut, status_code=201, dependencies=[Depends(per_user("calls", "RATE_CALLS_PER_MIN"))])
 def start_call(body: CallIn, response: Response, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     out = svc.start(db, user, body)
     if out.already_active:

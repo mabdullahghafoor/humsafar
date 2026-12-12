@@ -37,7 +37,9 @@ from app.models.medical import (
     VitalReading,
     WearableDevice,
 )
-from app.models.security import AuditLog, CameraClip, CameraDevice
+from app.models.reports import ReportSchedule, SummaryReport
+from app.models.security import AuditLog, CameraClip, CameraDevice, CameraSession
+from app.models.storage import StoredFile
 
 __all__ = [
     "ActivityLog",
@@ -46,6 +48,7 @@ __all__ = [
     "BookingRequest",
     "CallLog",
     "CameraClip",
+    "CameraSession",
     "CameraDevice",
     "DependentProfile",
     "EmergencyContact",
@@ -66,6 +69,9 @@ __all__ = [
     "User",
     "RecordCategoryRestriction",
     "RecordShare",
+    "ReportSchedule",
+    "SummaryReport",
+    "StoredFile",
     "VitalReading",
     "WearableDevice",
     "WellnessCheckResponse",

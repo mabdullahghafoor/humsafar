@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.deps import get_current_user
+from app.core.ratelimit import per_user
 from app.models import User
 from app.schemas.panic import PanicOut, PanicStatusOut
 from app.services import panic_service
@@ -20,7 +21,7 @@ from app.services import panic_service
 router = APIRouter(tags=["Panic Mode"])
 
 
-@router.post("/dependents/{dependent_id}/panic", response_model=PanicOut, status_code=201)
+@router.post("/dependents/{dependent_id}/panic", response_model=PanicOut, status_code=201, dependencies=[Depends(per_user("panic", "RATE_PANIC_PER_10MIN", 600))])
 def trigger_panic(dependent_id: uuid.UUID, response: Response, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     out, created = panic_service.trigger(db, user, dependent_id)
     if not created:

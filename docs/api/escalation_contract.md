@@ -6,7 +6,7 @@ For Talha (Guardian alert screens) and Sarim (test cases for the escalation chai
 1. An alert that needs a person (missed dose, unanswered wellness check, panic) is an **event**. It starts at the **primary** level: the Primary Guardian gets a critical notification.
 2. If the Primary does not **open** it within **5 minutes**, the server moves it to **secondary**: Secondary Guardians who have `emergency_alerts` get the same alert (`data.tier` = `secondary`).
 3. If nobody opens it within 5 more minutes, it moves to **external_contact**. (Then the server texts the external contact, Task 3.8: see `emergency_contact_contract.md`.)
-4. "Open" means the Guardian tapped the notification (`POST /notifications/{id}/acknowledge`) or called `POST /escalations/{event_id}/acknowledge`. That **stops the chain**.
+4. "Open" means the Guardian tapped the notification (`POST /notifications/{id}/acknowledge`) or called `POST /escalations/{event_id}/acknowledge`. That **stops the chain**, and for a Panic event sets `acknowledged_at` on the Panic reply (`GET /dependents/{id}/panic`) immediately, by either endpoint.
 5. A level with nobody to tell is skipped. Panic tells all Guardians at once, so it goes straight to `external_contact` (and nobody is sent the panic alert a second time).
 6. The event closes when the problem is solved (dose taken, "I am OK", ...). Everyone who was told gets a standard all-clear.
 
