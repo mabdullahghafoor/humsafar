@@ -1,10 +1,21 @@
-// Humsafar band firmware v0.3 (ESP32 + MAX30100 + DS18B20 + vibration sensor)
+// Humsafar band firmware v0.5 (ESP32 + MAX30100 + DS18B20 + vibration sensor)
 // Based on the seller's sensor code. Adds Bluetooth (BLE).
 //
 // v0.2 change (25 Nov 2026): heart rate and SpO2 are reported as 0 ("no reading")
 // unless the MAX30100 has detected a real heartbeat in the last BEAT_TIMEOUT_MS.
 // This stops reflections from a desk or clothing from sending false vitals.
 // The 9-byte packet format is unchanged (version byte stays 1).
+//
+// v0.5 change (10 Dec 2026): the sensor light strength can be changed while the band runs, so one
+// flash is enough to find the right setting. Open Serial Monitor (115200) and type the letter c
+// (then Enter) to move to the next setting: 7.6 mA, 11 mA, 20.8 mA, 27.1 mA, 50 mA, then back to 7.6 mA.
+// The band starts at 7.6 mA. Each change is printed.
+// Tested on the band on 10 Dec 2026 (Sarim, ESP32 core 3.3.12): it runs, Bluetooth works and the light strength changes,
+// but heart rate and SpO2 still read 0 at every strength (sensor or soldering suspected).
+//
+// v0.4 change (9 Dec 2026): the MAX30100 infra-red LED current is set to 7.6 mA. The library
+// default (50 mA) can saturate the sensor on a fingertip or wrist, so no heartbeat is ever
+// found and heart rate and SpO2 stay 0. Serial Monitor (115200) now prints the firmware version.
 //
 // v0.3 change (7 Dec 2026): if the MAX30100 is not detected at start-up (for example a
 // loose wire), the band no longer stops. Bluetooth still starts, heart rate and SpO2 are
@@ -93,6 +104,21 @@ void onBeatDetected() {
   beatSeen = true;
 }
 
+// v0.5: the settings that the letter c steps through (the library default is 50 mA).
+const LEDCurrent IR_CURRENTS[] = {MAX30100_LED_CURR_7_6MA, MAX30100_LED_CURR_11MA, MAX30100_LED_CURR_20_8MA,
+                                  MAX30100_LED_CURR_27_1MA, MAX30100_LED_CURR_50MA};
+const char *IR_CURRENT_NAMES[] = {"7.6 mA", "11 mA", "20.8 mA", "27.1 mA", "50 mA"};
+const int IR_CURRENT_COUNT = 5;
+int irCurrentIndex = 0;
+
+// Starts the MAX30100. Returns true when it is ready.
+bool startPox() {
+  if (!pox.begin()) return false;
+  pox.setIRLedCurrent(IR_CURRENTS[irCurrentIndex]);  // lower than the 50 mA default, which can saturate the sensor
+  pox.setOnBeatDetectedCallback(onBeatDetected);
+  return true;
+}
+
 void setupBle() {
   BLEDevice::init("Humsafar Band");
   bleServer = BLEDevice::createServer();
@@ -121,6 +147,7 @@ void setupBle() {
 void setup() {
   Serial.begin(115200);
   delay(500);
+  Serial.println("Humsafar band firmware v0.5");
 
   Wire.begin(21, 22);
   tempSensor.begin();
@@ -130,11 +157,9 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(VIBRATION_PIN), onVibration, RISING);
 
   Serial.println("Starting MAX30100...");
-  poxReady = pox.begin();
+  poxReady = startPox();
   lastPoxTry = millis();
-  if (poxReady) {
-    pox.setOnBeatDetectedCallback(onBeatDetected);
-  } else {
+  if (!poxReady) {
     Serial.println("MAX30100 not detected. Check power, SDA, and SCL. Will retry.");
   }
 
@@ -144,20 +169,32 @@ void setup() {
   tempReadyTime = lastTempRequestTime + TEMP_CONVERSION_MS;
 
   setupBle();
-  Serial.println("Place your finger on the MAX30100.");
+  Serial.print("Sensor light strength: ");
+  Serial.println(IR_CURRENT_NAMES[irCurrentIndex]);
+  Serial.println("Place your finger on the MAX30100. Type c to try the next light strength.");
   Serial.println("Steps | Temperature (C) | HR (bpm) | SpO2 (%)");
 }
 
 void loop() {
   unsigned long now = millis();
 
+  // v0.5: type c in Serial Monitor to try the next sensor light strength.
+  while (Serial.available() > 0) {
+    char ch = (char)Serial.read();
+    if (ch == 'c' || ch == 'C') {
+      irCurrentIndex = (irCurrentIndex + 1) % IR_CURRENT_COUNT;
+      if (poxReady) pox.setIRLedCurrent(IR_CURRENTS[irCurrentIndex]);
+      Serial.print("Sensor light strength now: ");
+      Serial.println(IR_CURRENT_NAMES[irCurrentIndex]);
+    }
+  }
+
   if (poxReady) {
     pox.update();  // must run very often
   } else if (now - lastPoxTry >= POX_RETRY_MS) {
     lastPoxTry = now;
-    poxReady = pox.begin();
+    poxReady = startPox();
     if (poxReady) {
-      pox.setOnBeatDetectedCallback(onBeatDetected);
       Serial.println("MAX30100 started.");
     }
   }
