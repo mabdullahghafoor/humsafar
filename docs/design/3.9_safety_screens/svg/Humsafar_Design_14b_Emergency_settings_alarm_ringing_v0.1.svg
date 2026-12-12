@@ -1,0 +1,45 @@
+<svg width="360" height="780" viewBox="0 0 360 780" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_95_246)">
+<path d="M360 0H0V780H360V0Z" fill="#F8FAFC"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="20" y="21.8636">9:41</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="307.293" y="21.8636">100%</tspan></text>
+<path d="M360 30H0V86H360V30Z" fill="white"/>
+<path d="M0 86H360" stroke="#CBD5E1"/>
+<path d="M30 52L22 58L30 64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#0F172A"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="46" y="63.5455">Emergency settings</tspan></text>
+<path d="M282 44H270C262.268 44 256 50.268 256 58C256 65.732 262.268 72 270 72H282C289.732 72 296 65.732 296 58C296 50.268 289.732 44 282 44Z" fill="#ECFEFF" stroke="#0E7490"/>
+<text fill="#0E7490" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" font-weight="bold" letter-spacing="0em"><tspan x="267.367" y="62.7273">Aa</tspan></text>
+<path d="M332 44H316C308.268 44 302 50.268 302 58C302 65.732 308.268 72 316 72H332C339.732 72 346 65.732 346 58C346 50.268 339.732 44 332 44Z" fill="#ECFEFF" stroke="#0E7490"/>
+<text fill="#0E7490" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="308.463" y="61.6364">EN|UR</tspan></text>
+<path d="M324 96H36C27.1634 96 20 103.163 20 112V256C20 264.837 27.1634 272 36 272H324C332.837 272 340 264.837 340 256V112C340 103.163 332.837 96 324 96Z" fill="white" stroke="#CBD5E1"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="36" y="125.318">Remote alarm</tspan></text>
+<path d="M325 108H245C237.82 108 232 113.82 232 121C232 128.18 237.82 134 245 134H325C332.18 134 338 128.18 338 121C338 113.82 332.18 108 325 108Z" fill="#ECFEFF"/>
+<text fill="#0E7490" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="248.051" y="124.864">Primary only</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em"><tspan x="36" y="149.727">Ringing on Ammi&#39;s phone now, even on silent.</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em"><tspan x="36" y="169.727">It stops by itself, or tap Stop alarm.</tspan></text>
+<path d="M310 192H50C42.268 192 36 198.268 36 206V234C36 241.732 42.268 248 50 248H310C317.732 248 324 241.732 324 234V206C324 198.268 317.732 192 310 192Z" fill="#B91C1C"/>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="98.1484" y="225.318">Stop alarm &#xb7; 0:48 left</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="20" y="303.318">Emergency contact</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em"><tspan x="20" y="324.727">Gets one SMS if no Guardian answers an</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em"><tspan x="20" y="344.727">alert in 10 minutes.</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" font-weight="bold" letter-spacing="0em"><tspan x="20" y="370.727">Name</tspan></text>
+<path d="M328 379H32C25.3726 379 20 384.373 20 391V417C20 423.627 25.3726 429 32 429H328C334.627 429 340 423.627 340 417V391C340 384.373 334.627 379 328 379Z" fill="white" stroke-width="2" stroke="#15803D"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="15" letter-spacing="0em"><tspan x="36" y="408.455">Uncle Bilal</tspan></text>
+<path d="M310 404L315 409L323 399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="#15803D"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" font-weight="bold" letter-spacing="0em"><tspan x="20" y="449.727">Phone</tspan></text>
+<path d="M328 458H32C25.3726 458 20 463.373 20 470V496C20 502.627 25.3726 508 32 508H328C334.627 508 340 502.627 340 496V470C340 463.373 334.627 458 328 458Z" fill="white" stroke-width="2" stroke="#15803D"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="15" letter-spacing="0em"><tspan x="36" y="487.455">0300 7654321</tspan></text>
+<path d="M310 483L315 488L323 478" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="#15803D"/>
+<path d="M326 516H34C26.268 516 20 522.268 20 530V554C20 561.732 26.268 568 34 568H326C333.732 568 340 561.732 340 554V530C340 522.268 333.732 516 326 516Z" fill="white" stroke-width="1.6" stroke="#0E7490"/>
+<text fill="#0E7490" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="128.961" y="547.318">Save contact</tspan></text>
+<path d="M328 580H32C25.3726 580 20 585.373 20 592V632C20 638.627 25.3726 644 32 644H328C334.627 644 340 638.627 340 632V592C340 585.373 334.627 580 328 580Z" fill="#DCFCE7"/>
+<path d="M36 603L41 608L49 598" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="#15803D"/>
+<text fill="#15803D" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="62" y="607.591">Last SMS sent 10:10 AM</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="62" y="627.864">Wellness check missed</tspan></text>
+</g>
+<defs>
+<clipPath id="clip0_95_246">
+<rect width="360" height="780" fill="white"/>
+</clipPath>
+</defs>
+</svg>

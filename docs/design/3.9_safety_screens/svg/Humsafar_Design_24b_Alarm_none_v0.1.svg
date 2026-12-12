@@ -1,0 +1,29 @@
+<svg width="360" height="780" viewBox="0 0 360 780" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_95_321)">
+<path d="M360 0H0V780H360V0Z" fill="#F8FAFC"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="20" y="21.8636">9:41</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="307.293" y="21.8636">100%</tspan></text>
+<path d="M360 30H0V86H360V30Z" fill="white"/>
+<path d="M0 86H360" stroke="#CBD5E1"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="20" y="63.5455">Alarm</tspan></text>
+<path d="M282 44H270C262.268 44 256 50.268 256 58C256 65.732 262.268 72 270 72H282C289.732 72 296 65.732 296 58C296 50.268 289.732 44 282 44Z" fill="#ECFEFF" stroke="#0E7490"/>
+<text fill="#0E7490" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" font-weight="bold" letter-spacing="0em"><tspan x="267.367" y="62.7273">Aa</tspan></text>
+<path d="M332 44H316C308.268 44 302 50.268 302 58C302 65.732 308.268 72 316 72H332C339.732 72 346 65.732 346 58C346 50.268 339.732 44 332 44Z" fill="#ECFEFF" stroke="#0E7490"/>
+<text fill="#0E7490" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="308.463" y="61.6364">EN|UR</tspan></text>
+<path d="M180 410C262.843 410 330 342.843 330 260C330 177.157 262.843 110 180 110C97.1573 110 30 177.157 30 260C30 342.843 97.1573 410 180 410Z" fill="#F0F9FB"/>
+<path d="M180 375C243.513 375 295 323.513 295 260C295 196.487 243.513 145 180 145C116.487 145 65 196.487 65 260C65 323.513 116.487 375 180 375Z" fill="#E0F2F7"/>
+<path d="M180 342C225.287 342 262 305.287 262 260C262 214.713 225.287 178 180 178C134.713 178 98 214.713 98 260C98 305.287 134.713 342 180 342Z" fill="#CFFAFE"/>
+<path d="M180 316C210.928 316 236 290.928 236 260C236 229.072 210.928 204 180 204C149.072 204 124 229.072 124 260C124 290.928 149.072 316 180 316Z" fill="white"/>
+<path d="M162 270C162 247.333 168 236 180 236C192 236 198 247.333 198 270L204 278H156L162 270Z" fill="#0E7490" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#155E75"/>
+<path d="M180 289C182.761 289 185 286.761 185 284C185 281.239 182.761 279 180 279C177.239 279 175 281.239 175 284C175 286.761 177.239 289 180 289Z" fill="#0E7490"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="26" font-weight="bold" letter-spacing="0em"><tspan x="60.4482" y="458.955">No alarm right now</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="15" letter-spacing="0em"><tspan x="53.4521" y="489.455">Your Guardian can ring this phone if </tspan><tspan x="105.168" y="507.455">they cannot find you.</tspan></text>
+<path d="M318 540H42C29.8497 540 20 549.85 20 562V582C20 594.15 29.8497 604 42 604H318C330.15 604 340 594.15 340 582V562C340 549.85 330.15 540 318 540Z" fill="#0E7490"/>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="20" font-weight="bold" letter-spacing="0em"><tspan x="145.986" y="580.273">Call Ali</tspan></text>
+</g>
+<defs>
+<clipPath id="clip0_95_321">
+<rect width="360" height="780" fill="white"/>
+</clipPath>
+</defs>
+</svg>

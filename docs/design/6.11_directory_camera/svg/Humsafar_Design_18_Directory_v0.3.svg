@@ -1,0 +1,73 @@
+<svg width="360" height="780" viewBox="0 0 360 780" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_95_174)">
+<path d="M360 0H0V780H360V0Z" fill="#F8FAFC"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="20" y="21.8636">9:41</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="307.293" y="21.8636">100%</tspan></text>
+<path d="M360 30H0V86H360V30Z" fill="white"/>
+<path d="M0 86H360" stroke="#CBD5E1"/>
+<path d="M30 52L22 58L30 64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#0F172A"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="46" y="63.5455">Directory</tspan></text>
+<path d="M282 44H270C262.268 44 256 50.268 256 58C256 65.732 262.268 72 270 72H282C289.732 72 296 65.732 296 58C296 50.268 289.732 44 282 44Z" fill="#ECFEFF" stroke="#0E7490"/>
+<text fill="#0E7490" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" font-weight="bold" letter-spacing="0em"><tspan x="267.367" y="62.7273">Aa</tspan></text>
+<path d="M332 44H316C308.268 44 302 50.268 302 58C302 65.732 308.268 72 316 72H332C339.732 72 346 65.732 346 58C346 50.268 339.732 44 332 44Z" fill="#ECFEFF" stroke="#0E7490"/>
+<text fill="#0E7490" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="308.463" y="61.6364">EN|UR</tspan></text>
+<path d="M328 96H32C25.3726 96 20 101.373 20 108V128C20 134.627 25.3726 140 32 140H328C334.627 140 340 134.627 340 128V108C340 101.373 334.627 96 328 96Z" fill="#E2E8F0"/>
+<path d="M170 100H34C28.4772 100 24 104.477 24 110V126C24 131.523 28.4772 136 34 136H170C175.523 136 180 131.523 180 126V110C180 104.477 175.523 100 170 100Z" fill="white"/>
+<text fill="#0E7490" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="46.7725" y="123.591">Emergency help</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="221.257" y="123.591">Home care</tspan></text>
+<path d="M317 154H43C30.2975 154 20 164.297 20 177C20 189.703 30.2975 200 43 200H317C329.703 200 340 189.703 340 177C340 164.297 329.703 154 317 154Z" fill="white" stroke="#CBD5E1"/>
+<path d="M51 176C51 179.866 47.866 183 44 183C40.134 183 37 179.866 37 176C37 172.134 40.134 169 44 169C47.866 169 51 172.134 51 176Z" stroke-width="2" stroke="#475569"/>
+<path d="M49 181L54 186" stroke-width="2" stroke="#475569"/>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" letter-spacing="0em"><tspan x="64" y="182.591">Search hospital, pharmacy, blood bank</tspan></text>
+<path d="M49.6 212H36C27.1634 212 20 219.163 20 228C20 236.837 27.1634 244 36 244H49.6C58.4366 244 65.6 236.837 65.6 228C65.6 219.163 58.4366 212 49.6 212Z" fill="#0E7490"/>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" font-weight="bold" letter-spacing="0em"><tspan x="34.3965" y="232.727">All</tspan></text>
+<path d="M139.2 212H89.5996C80.7631 212 73.5996 219.163 73.5996 228C73.5996 236.837 80.7631 244 89.5996 244H139.2C148.036 244 155.2 236.837 155.2 228C155.2 219.163 148.036 212 139.2 212Z" fill="white" stroke="#CBD5E1"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em"><tspan x="89.2446" y="232.727">Hospital</tspan></text>
+<path d="M228.799 212H179.199C170.363 212 163.199 219.163 163.199 228C163.199 236.837 170.363 244 179.199 244H228.799C237.636 244 244.799 236.837 244.799 228C244.799 219.163 237.636 212 228.799 212Z" fill="white" stroke="#CBD5E1"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em"><tspan x="173.392" y="232.727">Pharmacy</tspan></text>
+<path d="M325.601 212H268.801C259.964 212 252.801 219.163 252.801 228C252.801 236.837 259.964 244 268.801 244H325.601C334.437 244 341.601 236.837 341.601 228C341.601 219.163 334.437 212 325.601 212Z" fill="white" stroke="#CBD5E1"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em"><tspan x="262.922" y="232.727">Ambulance</tspan></text>
+<path d="M36 265C36 268.314 33.3137 271 30 271C26.6863 271 24 268.314 24 265C24 261.686 26.6863 259 30 259C33.3137 259 36 261.686 36 265Z" stroke-width="2" stroke="#0E7490"/>
+<path d="M30 267C31.1046 267 32 266.105 32 265C32 263.895 31.1046 263 30 263C28.8954 263 28 263.895 28 265C28 266.105 28.8954 267 30 267Z" fill="#0E7490"/>
+<text fill="#155E75" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" font-weight="bold" letter-spacing="0em"><tspan x="44" y="269.727">Near you &#xb7; Karachi</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="251.934" y="269.864">Open 24 h only</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11" font-weight="bold" letter-spacing="0em"><tspan x="20" y="295.5">EMERGENCY NUMBERS &#xb7; NATIONWIDE</tspan></text>
+<path d="M85 304H32C25.3726 304 20 309.373 20 316V350C20 356.627 25.3726 362 32 362H85C91.6274 362 97 356.627 97 350V316C97 309.373 91.6274 304 85 304Z" fill="#ECFEFF" stroke="#0E7490"/>
+<text fill="#155E75" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="40.5938" y="328.318">1122</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="40.4336" y="348.636">Rescue</tspan></text>
+<path d="M166 304H113C106.373 304 101 309.373 101 316V350C101 356.627 106.373 362 113 362H166C172.627 362 178 356.627 178 350V316C178 309.373 172.627 304 166 304Z" fill="#ECFEFF" stroke="#0E7490"/>
+<text fill="#155E75" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="126.516" y="328.318">115</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="128.777" y="348.636">Edhi</tspan></text>
+<path d="M247 304H194C187.373 304 182 309.373 182 316V350C182 356.627 187.373 362 194 362H247C253.627 362 259 356.627 259 350V316C259 309.373 253.627 304 247 304Z" fill="#ECFEFF" stroke="#0E7490"/>
+<text fill="#155E75" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="200.531" y="328.318">1020</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="203.073" y="348.636">Chhipa</tspan></text>
+<path d="M328 304H275C268.373 304 263 309.373 263 316V350C263 356.627 268.373 362 275 362H328C334.627 362 340 356.627 340 350V316C340 309.373 334.627 304 328 304Z" fill="#ECFEFF" stroke="#0E7490"/>
+<text fill="#155E75" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="292.43" y="328.318">15</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="286.593" y="348.636">Police</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11" font-weight="bold" letter-spacing="0em"><tspan x="20" y="385.5">NEAREST FIRST</tspan></text>
+<path d="M326 394H34C26.268 394 20 400.268 20 408V456C20 463.732 26.268 470 34 470H326C333.732 470 340 463.732 340 456V408C340 400.268 333.732 394 326 394Z" fill="white" stroke="#CBD5E1"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="36" y="421.591">Clifton Care Pharmacy</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="36" y="440.864">Pharmacy &#xb7; open 24 h</tspan></text>
+<text fill="#155E75" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="36" y="459.864">0.8 km</tspan></text>
+<path d="M306 414H260C250.059 414 242 422.059 242 432C242 441.941 250.059 450 260 450H306C315.941 450 324 441.941 324 432C324 422.059 315.941 414 306 414Z" fill="#E2E8F0"/>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="269.861" y="436.591">Call</tspan></text>
+<path d="M326 478H34C26.268 478 20 484.268 20 492V540C20 547.732 26.268 554 34 554H326C333.732 554 340 547.732 340 540V492C340 484.268 333.732 478 326 478Z" fill="white" stroke="#CBD5E1"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="36" y="505.591">Karachi City Hospital</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="36" y="524.864">Hospital &#xb7; emergency, surgery</tspan></text>
+<text fill="#155E75" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="36" y="543.864">1.2 km</tspan></text>
+<path d="M306 498H260C250.059 498 242 506.059 242 516C242 525.941 250.059 534 260 534H306C315.941 534 324 525.941 324 516C324 506.059 315.941 498 306 498Z" fill="#E2E8F0"/>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="269.861" y="520.591">Call</tspan></text>
+<path d="M326 562H34C26.268 562 20 568.268 20 576V624C20 631.732 26.268 638 34 638H326C333.732 638 340 631.732 340 624V576C340 568.268 333.732 562 326 562Z" fill="white" stroke="#CBD5E1"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="36" y="589.591">Central Diagnostic Lab</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="36" y="608.864">Laboratory &#xb7; home sample</tspan></text>
+<text fill="#155E75" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="36" y="627.864">2.4 km</tspan></text>
+<path d="M306 582H260C250.059 582 242 590.059 242 600C242 609.941 250.059 618 260 618H306C315.941 618 324 609.941 324 600C324 590.059 315.941 582 306 582Z" fill="#E2E8F0"/>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="269.861" y="604.591">Call</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="20" y="657.864">Calls go from your phone and are logged.</tspan></text>
+</g>
+<defs>
+<clipPath id="clip0_95_174">
+<rect width="360" height="780" fill="white"/>
+</clipPath>
+</defs>
+</svg>
