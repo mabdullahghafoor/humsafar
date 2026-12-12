@@ -12,6 +12,7 @@
 | 23 | Medicine time — step 1 "I took it" | FR-F1.3 | `medication_contract.md` |
 | 23b | Confirm medicine — step 2 + taken state | FR-F1.3 | `medication_contract.md` |
 | 24 | Alarm ringing — stop / call | FR-D3 | `alarm_contract.md` |
+| 24b | **No alarm** (new, 12 Dec, v0.1) — empty state when no alarm is active: "No alarm right now", the Guardian can ring this phone, Call button | FR-D3 | `alarm_contract.md` |
 
 ## Guardian (for Talha's 3.14, 3.15)
 | # | Screen | Requirements | Contract |
@@ -22,6 +23,7 @@
 | 13 | Care schedules — medicines | FR-F1 | `medication_contract.md` |
 | 13b | Wellness check times + grace period | FR-D4 | `wellness_contract.md` |
 | 14 | Emergency settings — remote alarm (Primary only) + external contact | FR-D3, FR-R1 | `alarm_contract.md`, `emergency_contact_contract.md` |
+| 14b | **Emergency settings, alarm ringing** (new, 12 Dec, v0.1) — the Ring alarm button becomes a red **Stop alarm · 0:48 left** while the alarm rings on the Dependent's phone | FR-D3 | `alarm_contract.md` |
 
 ## Design choices to note (Talha can push back)
 - **Medicine in 2 taps (v0.2 of screen 20, 21 Oct):** the SRS asks for a two-step dose confirmation (FR-F1) and every safety action within 2 taps from Home (NFR-07). Home → 23 → 23b would be 3 taps, so when a dose is due the Home button itself is step 1 ("I took my medicine") and opens 23b (step 2). Screen 23 is still used when the Dependent opens the reminder notification. Screen 20 v0.2 also uses the style guide v0.2 colours (Panic red `#B91C1C`, white text under PANIC for contrast).
