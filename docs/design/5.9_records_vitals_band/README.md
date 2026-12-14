@@ -39,6 +39,7 @@
 | 28 | My health — next doctor visit, big "Add my blood pressure / sugar", band status, my records | FR-P1, FR-G4, FR-H1 |
 | 27 | My band — Receiving data, last reading, heart rate, SpO2 if the band has it, Sync now (band battery is shown by 3 lights on the band, not in the app) | FR-H2 |
 | 27b | Connect band — scanning, bands found, Connect | FR-H2 |
+| 27c | **My band, not paired** (new, 12 Dec, v0.1) — status "Not paired", dashes instead of readings, "Switch the band on and keep it close", button **Connect band** (no Disconnect) | FR-H2 |
 
 ## Notes for Talha
 - **Record types** map to the contract's `category`: `prescription`, `lab_report`, `xray`, `other`.

@@ -1,0 +1,44 @@
+<svg width="360" height="780" viewBox="0 0 360 780" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_95_283)">
+<path d="M360 0H0V780H360V0Z" fill="#F8FAFC"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="20" y="21.8636">9:41</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="307.293" y="21.8636">100%</tspan></text>
+<path d="M360 30H0V86H360V30Z" fill="white"/>
+<path d="M0 86H360" stroke="#CBD5E1"/>
+<path d="M30 52L22 58L30 64" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#0F172A"/>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="46" y="63.5455">My band</tspan></text>
+<path d="M282 44H270C262.268 44 256 50.268 256 58C256 65.732 262.268 72 270 72H282C289.732 72 296 65.732 296 58C296 50.268 289.732 44 282 44Z" fill="#ECFEFF" stroke="#0E7490"/>
+<text fill="#0E7490" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" font-weight="bold" letter-spacing="0em"><tspan x="267.367" y="62.7273">Aa</tspan></text>
+<path d="M332 44H316C308.268 44 302 50.268 302 58C302 65.732 308.268 72 316 72H332C339.732 72 346 65.732 346 58C346 50.268 339.732 44 332 44Z" fill="#ECFEFF" stroke="#0E7490"/>
+<text fill="#0E7490" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10" font-weight="bold" letter-spacing="0em"><tspan x="308.463" y="61.6364">EN|UR</tspan></text>
+<path d="M360 87H0V337H360V87Z" fill="#F1F5F9"/>
+<path d="M180 242C214.242 242 242 214.242 242 180C242 145.758 214.242 118 180 118C145.758 118 118 145.758 118 180C118 214.242 145.758 242 180 242Z" fill="white"/>
+<path d="M174 144H186C190.418 144 194 147.582 194 152V208C194 212.418 190.418 216 186 216H174C169.582 216 166 212.418 166 208V152C166 147.582 169.582 144 174 144Z" stroke-width="2" stroke="#0E7490"/>
+<path d="M192 162H168C162.477 162 158 166.477 158 172V188C158 193.523 162.477 198 168 198H192C197.523 198 202 193.523 202 188V172C202 166.477 197.523 162 192 162Z" fill="#0E7490"/>
+<path d="M190 170H170C167.791 170 166 171.791 166 174V186C166 188.209 167.791 190 170 190H190C192.209 190 194 188.209 194 186V174C194 171.791 192.209 170 190 170Z" fill="white"/>
+<path d="M244 262H116C107.163 262 100 269.163 100 278C100 286.837 107.163 294 116 294H244C252.837 294 260 286.837 260 278C260 269.163 252.837 262 244 262Z" fill="#E2E8F0"/>
+<path d="M137 283C139.761 283 142 280.761 142 278C142 275.239 139.761 273 137 273C134.239 273 132 275.239 132 278C132 280.761 134.239 283 137 283Z" fill="#64748B"/>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="15" font-weight="bold" letter-spacing="0em"><tspan x="151.465" y="283.455">Not paired</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13" letter-spacing="0em"><tspan x="107.897" y="317.727">No band connected yet</tspan></text>
+<path d="M158 352H36C27.1634 352 20 359.163 20 368V428C20 436.837 27.1634 444 36 444H158C166.837 444 174 436.837 174 428V368C174 359.163 166.837 352 158 352Z" fill="white" stroke="#CBD5E1"/>
+<path d="M97 379.6C87.4 373.2 90.6 365.2 97 370C103.4 365.2 106.6 373.2 97 379.6Z" fill="#0E7490"/>
+<text fill="#94A3B8" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="91" y="407.227">&#x2013;</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11" font-weight="bold" letter-spacing="0em"><tspan x="67.2549" y="429.5">Heart / min</tspan></text>
+<path d="M324 352H202C193.163 352 186 359.163 186 368V428C186 436.837 193.163 444 202 444H324C332.837 444 340 436.837 340 428V368C340 359.163 332.837 352 324 352Z" fill="white" stroke="#CBD5E1"/>
+<text fill="#94A3B8" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="257" y="407.227">&#x2013;</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11" font-weight="bold" letter-spacing="0em"><tspan x="194.54" y="429.5">SpO2 (if your band has it)</tspan></text>
+<path d="M328 460H32C25.3726 460 20 465.373 20 472V512C20 518.627 25.3726 524 32 524H328C334.627 524 340 518.627 340 512V472C340 465.373 334.627 460 328 460Z" fill="#ECFEFF"/>
+<path d="M51 483C51 487.971 46.9706 492 42 492C37.0294 492 33 487.971 33 483C33 478.029 37.0294 474 42 474C46.9706 474 51 478.029 51 483Z" stroke-width="1.8" stroke="#0E7490"/>
+<path d="M42 482V487" stroke-width="2" stroke="#0E7490"/>
+<path d="M42 479.7C42.6627 479.7 43.2 479.163 43.2 478.5C43.2 477.837 42.6627 477.3 42 477.3C41.3373 477.3 40.8 477.837 40.8 478.5C40.8 479.163 41.3373 479.7 42 479.7Z" fill="#0E7490"/>
+<text fill="#0E7490" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="14" font-weight="bold" letter-spacing="0em"><tspan x="62" y="487.591">Switch the band on and keep it close</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="62" y="507.864">Then tap Connect band below</tspan></text>
+<path d="M326 538H34C26.268 538 20 544.268 20 552V582C20 589.732 26.268 596 34 596H326C333.732 596 340 589.732 340 582V552C340 544.268 333.732 538 326 538Z" fill="#0E7490"/>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="16" font-weight="bold" letter-spacing="0em"><tspan x="124.898" y="572.318">Connect band</tspan></text>
+</g>
+<defs>
+<clipPath id="clip0_95_283">
+<rect width="360" height="780" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -21,7 +21,7 @@
 
 | # | Screen | Requirements |
 |---|---|---|
-| 18 | Directory, Emergency help — national numbers, nearby list with distance, type filter, search, Call (v0.2) | FR-I1 |
+| 18 | Directory, Emergency help — national numbers, nearby list with distance, type filter, search, Call (**v0.3, 12 Dec:** no Sample labels or sample note, "Near you · Karachi"; the names on the mockup are placeholders, the app shows real data) | FR-I1 |
 | 18b | Directory, Home care — specialization filter, sort by charge, PKR charge or Ask for price, Request (v0.2) | FR-J1 |
 | 18c | Request a visit — for whom, optional wished time and note, Save request (v0.2) | FR-J1 |
 | 18e | Visit request — status, details, Call to arrange, Confirm / Complete / Cancel (new, v0.2) | FR-J1 |
