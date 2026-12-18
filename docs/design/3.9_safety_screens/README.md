@@ -38,7 +38,7 @@ All screens in this folder now use the **style guide v0.2 colours**: old red `#D
 
 | # | Screen | Version |
 |---|---|---|
-| 07 | Home | v0.1 → **v0.2** |
+| 07 | Home | v0.1 → **v0.2**; v0.3 (18 Dec: top bar redrawn to the built app icons) |
 | 08 | Alerts | v0.1 → v0.2 → **v0.3** (27 Nov: third tab **Notices** added, as built to fix F-28; design vs app finding UI-08) |
 | 08b | Missed dose | v0.1 → **v0.2** |
 | 08c | Alerts · Notices tab (standard notices: emergency contact messaged, phone offline, home-care request, band not sending) | **v0.1** (new, 27 Nov) |
