@@ -32,7 +32,7 @@ A full run takes about 17 to 18 minutes.
 
 1,501 assertions, 8 failed, all known:
 
-- 2 - KYC / 6. Confirm correct OTP (2 assertions): the phone OTP is not available on the live server.
+- 2 - KYC / 6. Confirm correct OTP (2 assertions): the confirm call returns 400 on the live server. The mock code 123456 exists, so this is a test issue to look at, not a missing feature.
 - 19 - Medical vault / 30. Primary makes a doctor link: the link is returned as a full address, not a short path.
 - 22 - Healthcare directory / 15, 24, 25, 26, 27: the live directory holds real Karachi-only data (Drift Register D-52).
 
