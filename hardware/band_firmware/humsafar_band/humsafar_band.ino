@@ -1,5 +1,14 @@
-// Humsafar band firmware v0.7 (ESP32 + MAX30100 + DS18B20 + vibration sensor)
+// Humsafar band firmware v0.8 (ESP32 + MAX30100 + DS18B20 + vibration sensor)
 // Based on the seller's sensor code. Adds Bluetooth (BLE).
+//
+// v0.8 change (20 Dec 2026): SMOOTHING, after Sarim's reference check against a blood pressure machine (v0.7: average gap
+// about 6 bpm at rest, but single spikes up to 204 bpm, 3 to 7 percent of the lines, and the first seconds were the least accurate).
+// 1. The start setting is 27.1 mA (as in the merged v0.7).
+// 2. Heart rate outside 40 to 180 bpm and SpO2 below 80 percent are not used.
+// 3. The value sent is the median of the last 5 valid values, and only after 3 values exist.
+// 4. After a finger is detected, nothing is sent for the first 8 seconds.
+// 5. No valid value for 5 seconds starts the history again. The packet format is unchanged (0 = no reading).
+// The serial line now ends with rawHR= (the library value before smoothing), for checking. Not compiled by Claude.
 //
 // v0.7 change (20 Dec 2026): FIX for "finger=no, heart rate 0" (found with Sarim's raw tests).
 // The MAX30100 library has a known weakness: the sensor FIFO holds only 16 samples (about 160 ms). If the program is busy for
@@ -204,6 +213,37 @@ void fifoStallGuard(unsigned long now) {
   }
 }
 
+// v0.8: smoothing of heart rate and SpO2 (median of the last 5 valid values).
+// A single wrong value (a spike) can no longer be the median, so spikes are not sent.
+const unsigned long HR_WARMUP_MS = 8000;     // after the finger is detected, nothing is sent for 8 s (the first seconds were the least accurate)
+const unsigned long FILTER_STALE_MS = 5000;  // no valid value for 5 s = start the history again
+const int FILTER_N = 5;                      // history size
+const int FILTER_MIN = 3;                    // values needed before a reading is sent
+const float HR_MIN = 40, HR_MAX = 180;       // heart rates outside this range are not used
+const float SPO2_MIN = 80;                   // SpO2 below this is not used
+uint8_t hrHist[FILTER_N], spo2Hist[FILTER_N];
+int hrCount = 0, hrPos = 0, spo2Count = 0, spo2Pos = 0;
+unsigned long lastHrPush = 0, lastSpo2Push = 0, fingerSince = 0;
+bool fingerWas = false;
+
+void pushValue(uint8_t *buf, int &pos, int &count, uint8_t value) {
+  buf[pos] = value;
+  pos = (pos + 1) % FILTER_N;
+  if (count < FILTER_N) count++;
+}
+
+uint8_t medianOf(const uint8_t *buf, int n) {
+  uint8_t tmp[FILTER_N];
+  for (int i = 0; i < n; i++) tmp[i] = buf[i];
+  for (int i = 1; i < n; i++) {  // simple sort, n is at most 5
+    uint8_t v = tmp[i];
+    int j = i - 1;
+    while (j >= 0 && tmp[j] > v) { tmp[j + 1] = tmp[j]; j--; }
+    tmp[j + 1] = v;
+  }
+  return tmp[n / 2];
+}
+
 // Starts the MAX30100. Returns true when it is ready.
 bool startPox() {
   if (!pox.begin()) return false;
@@ -243,7 +283,7 @@ void setupBle() {
 void setup() {
   Serial.begin(115200);
   delay(500);
-  Serial.println("Humsafar band firmware v0.7 (FIFO stall guard)");
+  Serial.println("Humsafar band firmware v0.8 (FIFO stall guard + smoothing)");
 
   Wire.begin(21, 22);
   Wire.setClock(i2cSpeedHz);
@@ -337,10 +377,26 @@ void loop() {
     // A reading counts only if a real heartbeat was seen in the last BEAT_TIMEOUT_MS.
     bool fingerOn = poxReady && beatSeen && (now - lastBeatTime < BEAT_TIMEOUT_MS);
 
+    // v0.8: smoothing. A new finger starts a new history; the values are only sent after HR_WARMUP_MS.
+    if (fingerOn && !fingerWas) fingerSince = now;
+    if (!fingerOn) {
+      hrCount = 0; hrPos = 0; spo2Count = 0; spo2Pos = 0;
+    }
+    fingerWas = fingerOn;
+
     float hrF = poxReady ? pox.getHeartRate() : 0;
     float spo2F = poxReady ? pox.getSpO2() : 0;
-    uint8_t hr = (fingerOn && hrF > 20 && hrF < 250) ? (uint8_t)(hrF + 0.5f) : 0;
-    uint8_t spo2 = (fingerOn && spo2F > 0 && spo2F <= 100) ? (uint8_t)(spo2F + 0.5f) : 0;
+    // Values outside the possible range are dropped (they were the spikes, for example 150 to 204 at rest).
+    uint8_t hrRaw = (fingerOn && hrF >= HR_MIN && hrF <= HR_MAX) ? (uint8_t)(hrF + 0.5f) : 0;
+    uint8_t spo2Raw = (fingerOn && spo2F >= SPO2_MIN && spo2F <= 100) ? (uint8_t)(spo2F + 0.5f) : 0;
+    if (hrRaw > 0) { pushValue(hrHist, hrPos, hrCount, hrRaw); lastHrPush = now; }
+    if (spo2Raw > 0) { pushValue(spo2Hist, spo2Pos, spo2Count, spo2Raw); lastSpo2Push = now; }
+    if (hrCount > 0 && now - lastHrPush > FILTER_STALE_MS) { hrCount = 0; hrPos = 0; }
+    if (spo2Count > 0 && now - lastSpo2Push > FILTER_STALE_MS) { spo2Count = 0; spo2Pos = 0; }
+
+    bool warm = fingerOn && (now - fingerSince >= HR_WARMUP_MS);
+    uint8_t hr = (warm && hrCount >= FILTER_MIN) ? medianOf(hrHist, hrCount) : 0;
+    uint8_t spo2 = (warm && spo2Count >= FILTER_MIN) ? medianOf(spo2Hist, spo2Count) : 0;
     int16_t temp100 = (temperatureC == DEVICE_DISCONNECTED_C)
                           ? (int16_t)0x7FFF
                           : (int16_t)(temperatureC * 100.0f);
@@ -356,7 +412,9 @@ void loop() {
     Serial.print(" | finger=");
     Serial.print(fingerOn ? "yes" : "no");
     Serial.print(" | fifoResets=");
-    Serial.println(fifoResets);
+    Serial.print(fifoResets);
+    Serial.print(" | rawHR=");
+    Serial.println((int)hrF);
 
     uint8_t packet[9];
     packet[0] = 1;

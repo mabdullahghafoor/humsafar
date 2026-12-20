@@ -71,3 +71,11 @@ Example: `01 4E 5F 21 0A 00 00 00 00` is version 1, heart rate 78, SpO2 95, 25.9
 - Heart rate and SpO2 are read from the real sensor (v0.7, tested 20 Dec 2026 at 20.8 mA and 27.1 mA with a finger on the sensor).
 - **The readings are not clinically validated.** The band is a student project and is not a medical device. Single heart-rate spikes happen.
 - A reading counts only if a real heartbeat was seen in the last 5 seconds. Otherwise heart rate and SpO2 are reported as 0.
+
+## v0.8 smoothing (20 Dec 2026)
+
+- Heart rate outside 40 to 180 bpm and SpO2 below 80 percent are not used.
+- The value sent is the median of the last 5 valid values, and only after 3 values exist.
+- After a finger is detected, nothing is sent for the first 8 seconds. A short finger dropout starts this wait again.
+- No valid value for 5 seconds starts the history again. The packet format is unchanged (0 = no reading).
+- The serial line now ends with rawHR= (the library value before smoothing), for checking.
