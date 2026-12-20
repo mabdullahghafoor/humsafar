@@ -31,7 +31,7 @@ The MAX30100 answers at I2C address 0x57 and its part ID is 0x11. Press the four
 
 Type the letter in Serial Monitor, then Enter.
 
-`humsafar_band.ino` (v0.7):
+`humsafar_band.ino` (v0.8):
 
 | Key | What it does |
 | --- | --- |
