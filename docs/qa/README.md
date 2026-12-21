@@ -172,6 +172,22 @@
 | `Humsafar_QA_Design_vs_App_debug-apk-1.9.8_v1.2.pdf` | Design vs app | 11 Dec, 1.9.8 screens next to the mockups: new findings UI-26 to UI-30 (Directory layout, no "Last SMS sent" card, underlined fields, manual Connect band form, Add record helper text), updates to UI-06, UI-21 and UI-25, and the design-side gaps (18, 14, 27, 24 and Settings 30; the first four were redrawn on 12 Dec) |
 | `Humsafar_QA_Retest_debug-apk-1.9.8_v1.1.pdf` | Retest of Talha's 1.9.8 list | 10 Dec, two phones (Ali Android 13, Ammi Android 9), 40 screenshots: **7 passed, 5 failed, 6 not tested.** Failed: F-29 (no call screen on Ammi, 2 of 2), F-13 (locked-screen alarm screen stays black), F-24, N-22 (Ammi's alarm notification cannot be cleared), N-24 (double alarm on one of two runs). Passed: account menu, Logout confirmation, Change password screen, UI-24, P-09, Heart Rate chip, Bluetooth-off prompt. Not tested: N-26, O-16, SEC-22, Reconnect button, UI-19, N-20. **v1.1 (12 Dec) corrects v1.0 with Abdullah's answers:** the battery check (NFR-02, 2% in 61 minutes) is **not valid**, because the Dependent app stopped sending locations on Android 9 (O-13); N-27 comes from the server default of 20 rows (maximum 100), so the app has to ask for limit=100; the staging server sends only a mock SMS log line, not a real SMS. 4G tests still to do. **New:** N-27 (Directory default lists stop at 20 rows, Medium), UI-25 (Change password label "Confirm Password", Low) |
 
+## debug-apk-1.9.10
+
+`results/debug-apk-1.9.10/`
+
+| File | Task | Status |
+|---|---|---|
+| `Humsafar_QA_Retest_debug-apk-1.9.10_v0.1.pdf` | Retest of the 1.9.10 list | 21 Dec: **Blocked.** F-33 (login does nothing) is still open on 1.9.10 (Critical): the spinner shows for 2 to 4 seconds, then no Home screen and no error text, for a correct and a wrong password. The server log (Abdullah) shows no request from the app, so the app fails before it sends anything. 0 passed, 1 failed, all other rows blocked. Replaced by the debug-apk-2.0 report |
+
+## debug-apk-2.0
+
+`results/debug-apk-2.0/`
+
+| File | Task | Status |
+|---|---|---|
+| `Humsafar_QA_Retest_debug-apk-2.0_v1.0.pdf` | Retest of debug-apk-2.0 and release-apk-1.3 | 21 Dec, two phones (Ali Android 13, Ammi Android 9): **15 passed, 4 failed or still open, 4 not tested or not confirmed.** F-33 fixed (login, wrong password and Register work on both builds). Two-phone camera, Clear all (N-19), alarm notices (N-21, N-23) and the Duration slider (UI-23) pass. **Still failing:** F-29 (no incoming call screen on Ammi, only missed-call notices) and F-13 (no alarm sound, vibration or notice on Ammi). The band pairs and shows live readings but no reading reaches the server (finding A). Screen capture is still allowed on KYC, Live Map, Medication Schedule, Alerts, Analytics and Vitals. UI-24 is open; the Emergency numbers tiles are cramped on release (finding B, Low). Dev switch and Generate Demo Data are debug-only. Server log answers from Abdullah are pending |
+
 **Versions:** v1.0 = matched to merged contracts and ready to run. v0.x = draft written ahead of time; it is updated when the matching backend contract lands, and the old version is removed from this folder.
 
 Working Word files are kept in Google Drive (`Humsafar/02_QA`); only PDFs are added here.
